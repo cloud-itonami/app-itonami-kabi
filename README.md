@@ -30,30 +30,32 @@ Tauri **3.0.0-alpha.6** の独立 app（`tauri-runtime-wry`、OS の WebView）�
 | `src/local-store.js` | この端末内の record store。domain が使う `read` / `write` を localStorage で実装 |
 | `src/app-def.js` | 画面の操作と domain 関数・collection の対応 |
 | `src/ui/` | 依存なしの UI。DOM はテキストノードだけで組み、HTML 文字列を使いません（CSP `style-src 'self'`） |
-| `vendor/` | kotoba-lang/kotoba の `kotoba-client-runtime.js` / consent CSS と `PINS.json`。`scripts/build.mjs` が digest のずれで失敗します |
+| `osdk/` | Palantir Foundry OSDK ontology（`ri.ontology.main.ontology.cloud-itonami-kabi-v1`）、決定論的 SDK 生成器、in-process runtime、CLI、チャーターゲート `KB1`–`KB7` 検証テスト |
+| `vendor/` | kotoba-lang/kotoba の `kotoba-client-runtime.js` / consent CSS と `PINS.json`。`scripts/build.mts` が digest のずれで失敗します |
 | `src-tauri/` | Tauri v3 host。read-only command は `awai_host_info` の 1 つだけ。filesystem・network・shell・installer 権限なし |
 | `cljs/` | 旧 ClojureScript UI（amu でビルド）。この app のビルド・テストでは使いません |
 
 ## コマンド
 
-```sh
-npm ci
-npm test              # build してから domain と local-only のテスト（kabi.test.ts, local-only.test.mjs）
-npm run build         # dist/ と SHA-256 の release.json
-npm run build:desktop # native desktop 実行ファイル（bundle・署名なし）
+```console
+pnpm install --frozen-lockfile
+pnpm test              # build してから domain と local-only のテスト（kabi.test.ts, host-info.test.mts, local-only.test.mts）
+pnpm run check         # hygiene + build + OSDK SDK 再現性検証 + typecheck + OSDK validate/test + app テスト
+pnpm run build         # dist/ と SHA-256 の release.json
+pnpm run build:desktop # native desktop 実行ファイル（bundle・署名なし）
 ```
 
-## 状態と制限（AWAI-3079, 2026-11-17）
+## 状態と制限（AWAI-3079 / AWAI-4352）
 
 - 旧構成（Cloudflare Worker の XRPC dispatcher / adapter、`wrangler.jsonc`、`@etzhayyim/sdk`）は削除しました。履歴は git にあります。
-- 検証済み: `npm test`、`npm run build`、`cargo check`（Tauri 3.0.0-alpha.6）。
+- 検証済み: `pnpm run check`、`pnpm test`、`pnpm run build`、`cargo check`（Tauri 3.0.0-alpha.6）。
 - 未検証: native window の起動、`tauri build`、Android、署名、配布。アイコンは app-soshiki の仮アイコンです。
 
 ## Android（Itonami Store）
 
 AWAI-3502 で Android 版を加えました。Store の ID は `network.itonami.kabi` です。
 
-- `npm run build:android`（`scripts/android-apk.sh`）が、`tauri android build --debug --apk --target aarch64` で APK を作り、SHA-256 を表示します。Android SDK・NDK 27・JDK 21・Rust の `aarch64-linux-android` が要ります。
+- `pnpm run build:android`（`scripts/android-apk.mts`）が、`tauri android build --debug --apk --target aarch64` で APK を作り、SHA-256 を表示します。Android SDK・NDK 27・JDK 21・Rust の `aarch64-linux-android` が要ります。
 - 出力は `src-tauri/gen/android/app/build/outputs/apk/universal/debug/app-universal-debug.apk`（約 20 MB、手元の Android debug 鍵で署名）です。
 - manifest に `INTERNET` 権限はありません。OS が app の通信をすべて止めます。
 - ネイティブライブラリは 16 KB 境界にそろえ（Android 15 以降の 16 KB ページ）、debug 情報を除いています。画面はシステムバーと切り欠きを避け、明暗の配色に合わせます。
