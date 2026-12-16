@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MyceliumNode } from './MyceliumNode.js';
+import type { HyphaChannel } from './HyphaChannel.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,31 +17,38 @@ import type {
 
 export namespace FusionProbeRecord {
   export type PropertyKeys =
-    | 'compatible'
+    | 'canonicalTargetId'
+    | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
+    | 'fusionOutcome'
     | 'governanceStatus'
-    | 'outcome'
+    | 'isCompatible'
+    | 'ontologyVerificationState'
     | 'probedAt'
     | 'probeId'
-    | 'probeRkey'
-    | 'tipA'
-    | 'tipB'
+    | 'repositoryAnchorId'
+    | 'updatedAt'
     | 'validationDigest'
-    | 'vcgA'
-    | 'vcgB';
+    | 'vcgGroup';
 
   export interface Links {
-    readonly tipANode: $SingleLinkAccessor<MyceliumNode>;
+    readonly testedHyphae: HyphaChannel.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Compatible'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly compatible: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedAt'
+     */
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -57,15 +64,27 @@ export namespace FusionProbeRecord {
     /**
      *   property status: active
      *
+     *   display name: 'FusionOutcome'
+     */
+    readonly fusionOutcome: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Outcome'
+     *   display name: 'IsCompatible'
      */
-    readonly outcome: $PropType['string'] | undefined;
+    readonly isCompatible: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,21 +100,15 @@ export namespace FusionProbeRecord {
     /**
      *   property status: active
      *
-     *   display name: 'ProbeRkey'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly probeRkey: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TipA'
+     *   display name: 'UpdatedAt'
      */
-    readonly tipA: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TipB'
-     */
-    readonly tipB: $PropType['string'] | undefined;
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -105,15 +118,9 @@ export namespace FusionProbeRecord {
     /**
      *   property status: active
      *
-     *   display name: 'VcgA'
+     *   display name: 'VcgGroup'
      */
-    readonly vcgA: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VcgB'
-     */
-    readonly vcgB: $PropType['string'] | undefined;
+    readonly vcgGroup: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -144,7 +151,7 @@ export interface FusionProbeRecord extends $ObjectTypeDefinition {
     strictProps: FusionProbeRecord.StrictProps;
     requiredProps: 'probeId';
     apiName: 'FusionProbeRecord';
-    description: 'Recorded anastomosis compatibility probe (cloud.itonami.apps.kabi.fusionProbe) comparing VCG groups of two distinct hypha tips.';
+    description: 'A record of a fusion compatibility test between two hypha tips, capturing the VCG (vegetative compatibility group) outcome.';
     displayName: 'Fusion Probe Record';
     icon: {
       type: 'blueprint';
@@ -153,13 +160,13 @@ export interface FusionProbeRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      KabiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      KabiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      tipANode: $ObjectMetadata.Link<MyceliumNode, false>;
+      testedHyphae: $ObjectMetadata.Link<HyphaChannel, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'probeId';
@@ -168,9 +175,15 @@ export interface FusionProbeRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Compatible'
+       *   display name: 'CanonicalTargetId'
        */
-      compatible: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedAt'
+       */
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,15 +199,27 @@ export interface FusionProbeRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FusionOutcome'
+       */
+      fusionOutcome: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Outcome'
+       *   display name: 'IsCompatible'
        */
-      outcome: $PropertyDef<'string', 'nullable', 'single'>;
+      isCompatible: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,21 +235,15 @@ export interface FusionProbeRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProbeRkey'
+       *   display name: 'RepositoryAnchorId'
        */
-      probeRkey: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TipA'
+       *   display name: 'UpdatedAt'
        */
-      tipA: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TipB'
-       */
-      tipB: $PropertyDef<'string', 'nullable', 'single'>;
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,15 +253,9 @@ export interface FusionProbeRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VcgA'
+       *   display name: 'VcgGroup'
        */
-      vcgA: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VcgB'
-       */
-      vcgB: $PropertyDef<'string', 'nullable', 'single'>;
+      vcgGroup: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.FusionProbeRecord';
     status: 'ACTIVE';

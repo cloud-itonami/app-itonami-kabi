@@ -1,1 +1,1 @@
-export { KabiGovernedArtifact } from './interfaces/KabiGovernedArtifact.js';
+export { DomainGovernedArtifact } from './interfaces/DomainGovernedArtifact.js';

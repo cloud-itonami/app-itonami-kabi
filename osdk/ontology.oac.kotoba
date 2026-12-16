@@ -1,0 +1,142 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-kabi
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.kabimyceliumnetwork.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
+  (:authority "cloud-itonami/app-itonami-kabi")
+  (:iri-base "https://itonami.cloud/ns/kabi-mycelium-network#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :kabi-mycelium-network/MyceliumNode
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kabi-mycelium-network/nodeId)
+    (:required [:kabi-mycelium-network/nodeId :kabi-mycelium-network/nodeName :kabi-mycelium-network/nodeRole :kabi-mycelium-network/isActive :kabi-mycelium-network/hyphaId])
+    (:invariant "A MyceliumNode must have a unique nodeId and cannot be both source and sink simultaneously.")
+    (:meaning "Network endpoint"))
+
+  (class :kabi-mycelium-network/HyphaChannel
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kabi-mycelium-network/hyphaId)
+    (:required [:kabi-mycelium-network/hyphaId :kabi-mycelium-network/capacity :kabi-mycelium-network/hyphaStatus :kabi-mycelium-network/lastExtendedAt :kabi-mycelium-network/isPruned :kabi-mycelium-network/nodeId :kabi-mycelium-network/probeId :kabi-mycelium-network/snapshotId])
+    (:invariant "A HyphaChannel must have capacity > 0 and exactly one originating and one terminating MyceliumNode.")
+    (:meaning "Directed transport strand"))
+
+  (class :kabi-mycelium-network/FusionProbeRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kabi-mycelium-network/probeId)
+    (:required [:kabi-mycelium-network/probeId :kabi-mycelium-network/vcgGroup :kabi-mycelium-network/fusionOutcome :kabi-mycelium-network/probedAt :kabi-mycelium-network/isCompatible])
+    (:invariant "A FusionProbeRecord is only valid when both tested hypha tips share the same vcgGroup value.")
+    (:meaning "Compatibility verification"))
+
+  (class :kabi-mycelium-network/NutrientFlowSnapshot
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kabi-mycelium-network/snapshotId)
+    (:required [:kabi-mycelium-network/snapshotId :kabi-mycelium-network/sourceNodeId :kabi-mycelium-network/sinkNodeId :kabi-mycelium-network/maxFlowValue :kabi-mycelium-network/computedAt])
+    (:invariant "A NutrientFlowSnapshot's maxFlowValue must be >= 0 and computed only over active (non-pruned) hypha channels.")
+    (:meaning "Flow computation result"))
+
+  (class :kabi-mycelium-network/KabiCharterGate
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kabi-mycelium-network/gateId)
+    (:required [:kabi-mycelium-network/gateId :kabi-mycelium-network/gateVerdict :kabi-mycelium-network/evaluatedAt :kabi-mycelium-network/statusLabel :kabi-mycelium-network/receiptId])
+    (:invariant "A KabiCharterGate must produce a deterministic gateVerdict and bind its validationDigest before any execution mode is assigned.")
+    (:meaning "Governance validation gate"))
+
+  (class :kabi-mycelium-network/KabiGateReceipt
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kabi-mycelium-network/receiptId)
+    (:required [:kabi-mycelium-network/receiptId :kabi-mycelium-network/issuedAt :kabi-mycelium-network/linkedGateId :kabi-mycelium-network/statusLabel])
+    (:invariant "A KabiGateReceipt must reference exactly one KabiCharterGate and cannot be modified after issuance.")
+    (:meaning "Immutable authorization record"))
+
+  (relation :kabi-mycelium-network/hyphaOriginatesFrom
+    (:from :kabi-mycelium-network/MyceliumNode)
+    (:to :kabi-mycelium-network/HyphaChannel)
+    (:foreign-key :kabi-mycelium-network/nodeId))
+
+  (relation :kabi-mycelium-network/hyphaTerminatesAt
+    (:from :kabi-mycelium-network/HyphaChannel)
+    (:to :kabi-mycelium-network/MyceliumNode)
+    (:foreign-key :kabi-mycelium-network/hyphaId))
+
+  (relation :kabi-mycelium-network/fusionProbeTestsHypha
+    (:from :kabi-mycelium-network/FusionProbeRecord)
+    (:to :kabi-mycelium-network/HyphaChannel)
+    (:foreign-key :kabi-mycelium-network/probeId))
+
+  (relation :kabi-mycelium-network/nutrientFlowUsesHypha
+    (:from :kabi-mycelium-network/NutrientFlowSnapshot)
+    (:to :kabi-mycelium-network/HyphaChannel)
+    (:foreign-key :kabi-mycelium-network/snapshotId))
+
+  (relation :kabi-mycelium-network/gateReceiptFromGate
+    (:from :kabi-mycelium-network/KabiGateReceipt)
+    (:to :kabi-mycelium-network/KabiCharterGate)
+    (:foreign-key :kabi-mycelium-network/receiptId))
+
+  (cross-relation :kabi-mycelium-network/kabiMyceliumNetworkToRepositoryAnchor
+    (:from :kabi-mycelium-network/MyceliumNode)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :kabi-mycelium-network/repositoryAnchorId))
+
+  (cross-relation :kabi-mycelium-network/kabiMyceliumNetworkToCanonicalParent
+    (:from :kabi-mycelium-network/MyceliumNode)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :kabi-mycelium-network/canonicalTargetId))
+
+  (action :kabi-mycelium-network/extend-hypha
+    (:target :kabi-mycelium-network/HyphaChannel)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new one-directional hypha channel from a source node to a target node with a specified positive integer capacity."))
+
+  (action :kabi-mycelium-network/prune-hypha
+    (:target :kabi-mycelium-network/HyphaChannel)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks an existing hypha channel as pruned, removing it from active nutrient flow computation."))
+
+  (action :kabi-mycelium-network/record-fusion-probe
+    (:target :kabi-mycelium-network/FusionProbeRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a fusion compatibility test between two hypha tips, evaluating VCG match and storing the outcome."))
+
+  (action :kabi-mycelium-network/compute-nutrient-flow
+    (:target :kabi-mycelium-network/NutrientFlowSnapshot)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Computes maximum nutrient flow from source to sink using Edmonds-Karp over active hypha channels and stores the result as a snapshot."))
+
+  (action :kabi-mycelium-network/verify-kabi-charter-gate
+    (:target :kabi-mycelium-network/KabiCharterGate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Evaluates a proposed operation against the Kabi charter rules and records the gate verdict and execution mode."))
+
+  (action :kabi-mycelium-network/issue-gate-receipt
+    (:target :kabi-mycelium-network/KabiGateReceipt)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issues an immutable receipt from a validated charter gate, recording governance status and egress permissions."))
+
+)

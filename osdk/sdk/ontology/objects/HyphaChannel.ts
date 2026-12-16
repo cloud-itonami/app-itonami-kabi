@@ -2,6 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { MyceliumNode } from './MyceliumNode.js';
+import type { FusionProbeRecord } from './FusionProbeRecord.js';
+import type { NutrientFlowSnapshot } from './NutrientFlowSnapshot.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,28 +19,38 @@ import type {
 
 export namespace HyphaChannel {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'capacity'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'fromNodeId'
     | 'governanceStatus'
     | 'hyphaId'
-    | 'hyphaRkey'
     | 'hyphaStatus'
-    | 'hyphaUri'
-    | 'localOnlyStorageKey'
-    | 'nonDestructivePruned'
-    | 'prunedAt'
-    | 'pruneReason'
-    | 'toNodeId'
+    | 'isPruned'
+    | 'lastExtendedAt'
+    | 'nodeId'
+    | 'ontologyVerificationState'
+    | 'probeId'
+    | 'repositoryAnchorId'
+    | 'snapshotId'
+    | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly fromNode: $SingleLinkAccessor<MyceliumNode>;
+    readonly flowSnapshot: $SingleLinkAccessor<NutrientFlowSnapshot>;
+    readonly incomingHyphae: MyceliumNode.ObjectSet;
+    readonly originatingNode: $SingleLinkAccessor<MyceliumNode>;
+    readonly testingProbe: $SingleLinkAccessor<FusionProbeRecord>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -66,12 +78,6 @@ export namespace HyphaChannel {
     /**
      *   property status: active
      *
-     *   display name: 'FromNodeId'
-     */
-    readonly fromNodeId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
@@ -84,51 +90,57 @@ export namespace HyphaChannel {
     /**
      *   property status: active
      *
-     *   display name: 'HyphaRkey'
-     */
-    readonly hyphaRkey: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'HyphaStatus'
      */
     readonly hyphaStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HyphaUri'
+     *   display name: 'IsPruned'
      */
-    readonly hyphaUri: $PropType['string'] | undefined;
+    readonly isPruned: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LocalOnlyStorageKey'
+     *   display name: 'LastExtendedAt'
      */
-    readonly localOnlyStorageKey: $PropType['string'] | undefined;
+    readonly lastExtendedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NonDestructivePruned'
+     *   display name: 'NodeId'
      */
-    readonly nonDestructivePruned: $PropType['boolean'] | undefined;
+    readonly nodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PrunedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly prunedAt: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PruneReason'
+     *   display name: 'ProbeId'
      */
-    readonly pruneReason: $PropType['string'] | undefined;
+    readonly probeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ToNodeId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly toNodeId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SnapshotId'
+     */
+    readonly snapshotId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
+     */
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -165,7 +177,7 @@ export interface HyphaChannel extends $ObjectTypeDefinition {
     strictProps: HyphaChannel.StrictProps;
     requiredProps: 'hyphaId';
     apiName: 'HyphaChannel';
-    description: 'Directed mycelium channel (cloud.itonami.apps.kabi.hypha) from fromNodeId to toNodeId with positive integer nutrient capacity and non-destructive pruning.';
+    description: 'A one-directional hypha strand connecting two mycelium nodes, carrying a positive integer capacity for nutrient transport.';
     displayName: 'Hypha Channel';
     icon: {
       type: 'blueprint';
@@ -174,18 +186,27 @@ export interface HyphaChannel extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      KabiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      KabiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      fromNode: $ObjectMetadata.Link<MyceliumNode, false>;
+      flowSnapshot: $ObjectMetadata.Link<NutrientFlowSnapshot, false>;
+      incomingHyphae: $ObjectMetadata.Link<MyceliumNode, true>;
+      originatingNode: $ObjectMetadata.Link<MyceliumNode, false>;
+      testingProbe: $ObjectMetadata.Link<FusionProbeRecord, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'hyphaId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,12 +234,6 @@ export interface HyphaChannel extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FromNodeId'
-       */
-      fromNodeId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
@@ -231,51 +246,57 @@ export interface HyphaChannel extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HyphaRkey'
-       */
-      hyphaRkey: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'HyphaStatus'
        */
       hyphaStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HyphaUri'
+       *   display name: 'IsPruned'
        */
-      hyphaUri: $PropertyDef<'string', 'nullable', 'single'>;
+      isPruned: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LocalOnlyStorageKey'
+       *   display name: 'LastExtendedAt'
        */
-      localOnlyStorageKey: $PropertyDef<'string', 'nullable', 'single'>;
+      lastExtendedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NonDestructivePruned'
+       *   display name: 'NodeId'
        */
-      nonDestructivePruned: $PropertyDef<'boolean', 'nullable', 'single'>;
+      nodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PrunedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      prunedAt: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PruneReason'
+       *   display name: 'ProbeId'
        */
-      pruneReason: $PropertyDef<'string', 'nullable', 'single'>;
+      probeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ToNodeId'
+       *   display name: 'RepositoryAnchorId'
        */
-      toNodeId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SnapshotId'
+       */
+      snapshotId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UpdatedAt'
+       */
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

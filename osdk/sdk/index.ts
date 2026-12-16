@@ -1,6 +1,7 @@
 export {
   computeNutrientFlow,
   extendHypha,
+  issueGateReceipt,
   pruneHypha,
   recordFusionProbe,
   verifyKabiCharterGate,
@@ -8,15 +9,17 @@ export {
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
-export { KabiGovernedArtifact } from './ontology/interfaces.js';
+export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
   FusionProbeRecord,
+  RepositoryAnchor,
   HyphaChannel,
   KabiCharterGate,
   KabiGateReceipt,
   MyceliumNode,
   NutrientFlowSnapshot,
+  SekaiShushuDomain,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

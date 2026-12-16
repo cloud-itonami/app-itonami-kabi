@@ -1,23 +1,17 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
-  defineModifyObjectAction,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
-import {
-  EXECUTION_MODES,
-  EXECUTION_PLANES,
-  FUSION_OUTCOMES,
-  GATE_VERDICTS,
-  GOVERNANCE_STATUSES,
-  HYPHA_STATUSES,
-  KABI_CHARTER_GATES,
-} from "./constants.mts";
 
 const str = () => ({ type: "string" as const });
 const int = () => ({ type: "integer" as const });
+const dbl = () => ({ type: "double" as const });
 const bool = () => ({ type: "boolean" as const });
 const ts = () => ({ type: "timestamp" as const });
 
@@ -29,163 +23,193 @@ const oneOf = (values: readonly string[]) => ({
   })),
 });
 
-const requiredStr = () => ({ customParameterType: "string" as const, required: true });
-const requiredInt = () => ({ customParameterType: "integer" as const, required: true });
-const requiredBool = () => ({ customParameterType: "boolean" as const, required: true });
-const requiredTs = () => ({ customParameterType: "timestamp" as const, required: true });
-const requiredChoice = (values: readonly string[]) => ({
+const reqStr = () => ({ customParameterType: "string" as const, required: true });
+const reqInt = () => ({ customParameterType: "integer" as const, required: true });
+const reqDbl = () => ({ customParameterType: "double" as const, required: true });
+const reqBool = () => ({ customParameterType: "boolean" as const, required: true });
+const reqTs = () => ({ customParameterType: "timestamp" as const, required: true });
+const reqChoice = (values: readonly string[]) => ({
   customParameterType: "string" as const,
   required: true,
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description:
-    "Canonical SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description:
-    "Palantir OSDK governed execution mode (VALIDATE_ONLY or VALIDATE_AND_EXECUTE).",
+  packageName: "gov",
+  typeHint: "string",
 });
-
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description:
-    "Green-Cross ADR-2608130100 egress flag; defaults to false (fail-closed, zero network egress).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance status.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-// 1 Interface: KabiGovernedArtifact
-export const kabiGovernedArtifact = defineInterface({
-  apiName: "KabiGovernedArtifact",
-  displayName: "Kabi Governed Artifact",
-  description:
-    "Common interface for cloud-itonami/app-itonami-kabi (Kabi カビ) mycelium network objects governed under charter gates KB1-KB7, Green-Cross (ADR-2608130100), and Credential Cards (ADR-0093).",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: kabiGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
-// 1/6: MyceliumNode
-export const myceliumNode = defineObject({
+export const objMyceliumNode = defineObject({
   apiName: "MyceliumNode",
   displayName: "Mycelium Node",
   pluralDisplayName: "Mycelium Nodes",
-  description:
-    "Agent node participating in the Kabi mycelium network with tracked active in/out degrees and VCG identity.",
+  description: "A node in the mycelial network that serves as an endpoint for hypha channels and a source or sink for nutrient flow.",
   primaryKeyPropertyApiName: "nodeId",
   titlePropertyApiName: "nodeId",
   implementsInterfaces: interfaceMapping,
   properties: {
     nodeId: str(),
-    nodeDid: str(),
-    vcgGroup: str(),
-    inDegree: int(),
-    outDegree: int(),
-    activeStatus: str(),
-    egressPermitted: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    governanceStatus: str(),
+    nodeName: str(),
+    nodeRole: str(),
+    isActive: bool(),
+    hyphaId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-// 2/6: HyphaChannel (cloud.itonami.apps.kabi.hypha)
-export const hyphaChannel = defineObject({
+export const objHyphaChannel = defineObject({
   apiName: "HyphaChannel",
   displayName: "Hypha Channel",
   pluralDisplayName: "Hypha Channels",
-  description:
-    "Directed mycelium channel (cloud.itonami.apps.kabi.hypha) from fromNodeId to toNodeId with positive integer nutrient capacity and non-destructive pruning.",
+  description: "A one-directional hypha strand connecting two mycelium nodes, carrying a positive integer capacity for nutrient transport.",
   primaryKeyPropertyApiName: "hyphaId",
   titlePropertyApiName: "hyphaId",
   implementsInterfaces: interfaceMapping,
   properties: {
     hyphaId: str(),
-    hyphaUri: str(),
-    hyphaRkey: str(),
-    fromNodeId: str(),
-    toNodeId: str(),
     capacity: int(),
     hyphaStatus: str(),
-    pruneReason: str(),
-    nonDestructivePruned: bool(),
-    localOnlyStorageKey: str(),
-    egressPermitted: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    governanceStatus: str(),
+    lastExtendedAt: ts(),
+    isPruned: bool(),
+    nodeId: str(),
+    probeId: str(),
+    snapshotId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
-    prunedAt: str(),
+    updatedAt: ts(),
   },
 });
 
-// 3/6: FusionProbeRecord (cloud.itonami.apps.kabi.fusionProbe)
-export const fusionProbeRecord = defineObject({
+export const objFusionProbeRecord = defineObject({
   apiName: "FusionProbeRecord",
   displayName: "Fusion Probe Record",
   pluralDisplayName: "Fusion Probe Records",
-  description:
-    "Recorded anastomosis compatibility probe (cloud.itonami.apps.kabi.fusionProbe) comparing VCG groups of two distinct hypha tips.",
+  description: "A record of a fusion compatibility test between two hypha tips, capturing the VCG (vegetative compatibility group) outcome.",
   primaryKeyPropertyApiName: "probeId",
   titlePropertyApiName: "probeId",
   implementsInterfaces: interfaceMapping,
   properties: {
     probeId: str(),
-    probeRkey: str(),
-    tipA: str(),
-    tipB: str(),
-    vcgA: str(),
-    vcgB: str(),
-    compatible: bool(),
-    outcome: str(),
-    egressPermitted: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    governanceStatus: str(),
+    vcgGroup: str(),
+    fusionOutcome: str(),
     probedAt: ts(),
+    isCompatible: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-// 4/6: NutrientFlowSnapshot
-export const nutrientFlowSnapshot = defineObject({
+export const objNutrientFlowSnapshot = defineObject({
   apiName: "NutrientFlowSnapshot",
   displayName: "Nutrient Flow Snapshot",
   pluralDisplayName: "Nutrient Flow Snapshots",
-  description:
-    "Deterministic Edmonds-Karp maximum nutrient flow computation snapshot from sourceNodeId to sinkNodeId over active HyphaChannels with src/domain/index.ts parity.",
+  description: "A point-in-time snapshot of maximum nutrient flow computed via Edmonds-Karp across active hypha channels.",
   primaryKeyPropertyApiName: "snapshotId",
   titlePropertyApiName: "snapshotId",
   implementsInterfaces: interfaceMapping,
@@ -193,307 +217,342 @@ export const nutrientFlowSnapshot = defineObject({
     snapshotId: str(),
     sourceNodeId: str(),
     sinkNodeId: str(),
-    maxFlow: int(),
-    augmentingPathsJson: str(),
-    activeHyphaCount: int(),
-    algorithm: str(),
-    domainParityVerified: bool(),
-    executionPlane: str(),
-    egressPermitted: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    governanceStatus: str(),
+    maxFlowValue: dbl(),
     computedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-// 5/6: KabiCharterGate (KB1-KB7)
-export const kabiCharterGate = defineObject({
+export const objKabiCharterGate = defineObject({
   apiName: "KabiCharterGate",
   displayName: "Kabi Charter Gate",
   pluralDisplayName: "Kabi Charter Gates",
-  description:
-    "Fail-closed Kabi charter gate (KB1-KB7) enforcing no self-loops/positive capacity, non-destructive pruning, VCG compatibility, Edmonds-Karp parity, ADR-2608130100 Green-Cross, ADR-0093 Credential Cards, and port 8788 / zero-.sh/.mjs hygiene.",
+  description: "A governance gate that validates whether a proposed operation conforms to the Kabi charter rules before execution.",
   primaryKeyPropertyApiName: "gateId",
-  titlePropertyApiName: "gateCode",
+  titlePropertyApiName: "gateId",
   implementsInterfaces: interfaceMapping,
   properties: {
     gateId: str(),
-    snapshotId: str(),
-    gateCode: str(),
-    gateTitle: str(),
-    adrReference: str(),
-    invariantSummary: str(),
-    verdict: str(),
-    failureReason: str(),
-    executionPlane: str(),
-    egressPermitted: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    governanceStatus: str(),
+    gateVerdict: str(),
     evaluatedAt: ts(),
+    statusLabel: str(),
+    receiptId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-// 6/6: KabiGateReceipt
-export const kabiGateReceipt = defineObject({
+export const objKabiGateReceipt = defineObject({
   apiName: "KabiGateReceipt",
   displayName: "Kabi Gate Receipt",
   pluralDisplayName: "Kabi Gate Receipts",
-  description:
-    "Verifiable admission and execution receipt for a Kabi charter gate under VALIDATE_ONLY -> VALIDATE_AND_EXECUTE.",
+  description: "An immutable receipt recording the outcome of a charter gate evaluation, including governance status and execution authorization.",
   primaryKeyPropertyApiName: "receiptId",
-  titlePropertyApiName: "gateCode",
+  titlePropertyApiName: "receiptId",
   implementsInterfaces: interfaceMapping,
   properties: {
     receiptId: str(),
-    gateId: str(),
-    gateCode: str(),
-    targetId: str(),
-    actor: str(),
-    executionPlane: str(),
-    verdict: str(),
-    dryRunDigest: str(),
-    egressPermitted: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    governanceStatus: str(),
-    recordedAt: ts(),
+    issuedAt: ts(),
+    linkedGateId: str(),
+    statusLabel: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-// 5 LinkTypes (10 directed links)
-export const linkNodeToOutgoingHyphae = defineLink({
-  apiName: "nodeToOutgoingHyphae",
+export const linkHyphaOriginatesFrom = defineLink({
+  apiName: "hyphaOriginatesFrom",
   one: {
-    object: myceliumNode,
+    object: objMyceliumNode,
     metadata: {
       apiName: "outgoingHyphae",
-      displayName: "Outgoing Hypha",
-      pluralDisplayName: "Outgoing Hyphae",
+      displayName: "outgoingHyphae",
+      pluralDisplayName: "outgoingHyphae",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: hyphaChannel,
+    object: objHyphaChannel,
     metadata: {
-      apiName: "fromNode",
-      displayName: "From Node",
-      pluralDisplayName: "From Nodes",
+      apiName: "originatingNode",
+      displayName: "originatingNode",
+      pluralDisplayName: "originatingNode",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "fromNodeId",
+  manyForeignKeyProperty: "nodeId",
 });
 
-export const linkNodeToFusionProbes = defineLink({
-  apiName: "nodeToFusionProbes",
+export const linkHyphaTerminatesAt = defineLink({
+  apiName: "hyphaTerminatesAt",
   one: {
-    object: myceliumNode,
+    object: objHyphaChannel,
     metadata: {
-      apiName: "fusionProbes",
-      displayName: "Fusion Probe",
-      pluralDisplayName: "Fusion Probes",
+      apiName: "incomingHyphae",
+      displayName: "incomingHyphae",
+      pluralDisplayName: "incomingHyphae",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: fusionProbeRecord,
+    object: objMyceliumNode,
     metadata: {
-      apiName: "tipANode",
-      displayName: "Tip A Node",
-      pluralDisplayName: "Tip A Nodes",
+      apiName: "terminatingNode",
+      displayName: "terminatingNode",
+      pluralDisplayName: "terminatingNode",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "tipA",
+  manyForeignKeyProperty: "hyphaId",
 });
 
-export const linkNodeToNutrientFlows = defineLink({
-  apiName: "nodeToNutrientFlows",
+export const linkFusionProbeTestsHypha = defineLink({
+  apiName: "fusionProbeTestsHypha",
   one: {
-    object: myceliumNode,
+    object: objFusionProbeRecord,
     metadata: {
-      apiName: "nutrientFlows",
-      displayName: "Nutrient Flow",
-      pluralDisplayName: "Nutrient Flows",
+      apiName: "testedHyphae",
+      displayName: "testedHyphae",
+      pluralDisplayName: "testedHyphae",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: nutrientFlowSnapshot,
+    object: objHyphaChannel,
     metadata: {
-      apiName: "sourceNode",
-      displayName: "Source Node",
-      pluralDisplayName: "Source Nodes",
+      apiName: "testingProbe",
+      displayName: "testingProbe",
+      pluralDisplayName: "testingProbe",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "sourceNodeId",
+  manyForeignKeyProperty: "probeId",
 });
 
-export const linkFlowSnapshotToCharterGates = defineLink({
-  apiName: "flowSnapshotToCharterGates",
+export const linkNutrientFlowUsesHypha = defineLink({
+  apiName: "nutrientFlowUsesHypha",
   one: {
-    object: nutrientFlowSnapshot,
+    object: objNutrientFlowSnapshot,
     metadata: {
-      apiName: "charterGates",
-      displayName: "Charter Gate",
-      pluralDisplayName: "Charter Gates",
+      apiName: "flowHyphae",
+      displayName: "flowHyphae",
+      pluralDisplayName: "flowHyphae",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: kabiCharterGate,
+    object: objHyphaChannel,
     metadata: {
       apiName: "flowSnapshot",
-      displayName: "Flow Snapshot",
-      pluralDisplayName: "Flow Snapshots",
+      displayName: "flowSnapshot",
+      pluralDisplayName: "flowSnapshot",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "snapshotId",
 });
 
-export const linkCharterGateToGateReceipts = defineLink({
-  apiName: "charterGateToGateReceipts",
+export const linkGateReceiptFromGate = defineLink({
+  apiName: "gateReceiptFromGate",
   one: {
-    object: kabiCharterGate,
+    object: objKabiGateReceipt,
     metadata: {
-      apiName: "gateReceipts",
-      displayName: "Gate Receipt",
-      pluralDisplayName: "Gate Receipts",
+      apiName: "sourceGates",
+      displayName: "sourceGates",
+      pluralDisplayName: "sourceGates",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: kabiGateReceipt,
+    object: objKabiCharterGate,
     metadata: {
-      apiName: "charterGate",
-      displayName: "Charter Gate",
-      pluralDisplayName: "Charter Gates",
+      apiName: "derivedReceipts",
+      displayName: "derivedReceipts",
+      pluralDisplayName: "derivedReceipts",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "gateId",
+  manyForeignKeyProperty: "receiptId",
 });
 
-// 5 ActionTypes (all enforcing VALIDATE_ONLY -> VALIDATE_AND_EXECUTE with SHA-256 ticket binding)
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "kabiMyceliumNetworkToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "kabiMyceliumNetworkGovernedRecords",
+      displayName: "kabiMyceliumNetworkGovernedRecords",
+      pluralDisplayName: "kabiMyceliumNetworkGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMyceliumNode,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "kabiMyceliumNetworkToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "kabiMyceliumNetworkDomainItems",
+      displayName: "kabiMyceliumNetworkDomainItems",
+      pluralDisplayName: "kabiMyceliumNetworkDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMyceliumNode,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionExtendHypha = defineCreateObjectAction({
-  objectType: hyphaChannel,
+  objectType: objHyphaChannel,
   apiName: "extend-hypha",
   displayName: "Extend Hypha",
+  description: "Creates a new one-directional hypha channel from a source node to a target node with a specified positive integer capacity.",
   status: "active",
   parameterConfiguration: {
-    hyphaId: requiredStr(),
-    hyphaUri: requiredStr(),
-    hyphaRkey: requiredStr(),
-    fromNodeId: requiredStr(),
-    toNodeId: requiredStr(),
-    capacity: requiredInt(),
-    hyphaStatus: requiredChoice(HYPHA_STATUSES),
-    pruneReason: requiredStr(),
-    nonDestructivePruned: requiredBool(),
-    localOnlyStorageKey: requiredStr(),
-    egressPermitted: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    governanceStatus: requiredChoice(GOVERNANCE_STATUSES),
-    createdAt: requiredTs(),
-    prunedAt: requiredStr(),
+    hyphaId: reqStr(),
+    capacity: reqInt(),
+    hyphaStatus: reqStr(),
+    lastExtendedAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
 
-export const actionPruneHypha = defineModifyObjectAction({
-  objectType: hyphaChannel,
+export const actionPruneHypha = defineCreateObjectAction({
+  objectType: objHyphaChannel,
   apiName: "prune-hypha",
   displayName: "Prune Hypha",
+  description: "Marks an existing hypha channel as pruned, removing it from active nutrient flow computation.",
   status: "active",
-  excludedProperties: [
-    "hyphaUri",
-    "hyphaRkey",
-    "fromNodeId",
-    "toNodeId",
-    "capacity",
-    "localOnlyStorageKey",
-    "createdAt",
-  ],
   parameterConfiguration: {
-    hyphaStatus: requiredChoice(HYPHA_STATUSES),
-    pruneReason: requiredStr(),
-    nonDestructivePruned: requiredBool(),
-    egressPermitted: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    governanceStatus: requiredChoice(GOVERNANCE_STATUSES),
-    prunedAt: requiredStr(),
+    hyphaId: reqStr(),
+    capacity: reqInt(),
+    hyphaStatus: reqStr(),
+    lastExtendedAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
 
 export const actionRecordFusionProbe = defineCreateObjectAction({
-  objectType: fusionProbeRecord,
+  objectType: objFusionProbeRecord,
   apiName: "record-fusion-probe",
   displayName: "Record Fusion Probe",
+  description: "Records a fusion compatibility test between two hypha tips, evaluating VCG match and storing the outcome.",
   status: "active",
   parameterConfiguration: {
-    probeId: requiredStr(),
-    probeRkey: requiredStr(),
-    tipA: requiredStr(),
-    tipB: requiredStr(),
-    vcgA: requiredStr(),
-    vcgB: requiredStr(),
-    compatible: requiredBool(),
-    outcome: requiredChoice(FUSION_OUTCOMES),
-    egressPermitted: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    governanceStatus: requiredChoice(GOVERNANCE_STATUSES),
-    probedAt: requiredTs(),
+    probeId: reqStr(),
+    vcgGroup: reqStr(),
+    fusionOutcome: reqStr(),
+    probedAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
 
 export const actionComputeNutrientFlow = defineCreateObjectAction({
-  objectType: nutrientFlowSnapshot,
+  objectType: objNutrientFlowSnapshot,
   apiName: "compute-nutrient-flow",
   displayName: "Compute Nutrient Flow",
+  description: "Computes maximum nutrient flow from source to sink using Edmonds-Karp over active hypha channels and stores the result as a snapshot.",
   status: "active",
   parameterConfiguration: {
-    snapshotId: requiredStr(),
-    sourceNodeId: requiredStr(),
-    sinkNodeId: requiredStr(),
-    maxFlow: requiredInt(),
-    augmentingPathsJson: requiredStr(),
-    activeHyphaCount: requiredInt(),
-    algorithm: requiredStr(),
-    domainParityVerified: requiredBool(),
-    executionPlane: requiredChoice(EXECUTION_PLANES),
-    egressPermitted: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    governanceStatus: requiredChoice(GOVERNANCE_STATUSES),
-    computedAt: requiredTs(),
+    snapshotId: reqStr(),
+    sourceNodeId: reqStr(),
+    sinkNodeId: reqStr(),
+    maxFlowValue: reqDbl(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
 
 export const actionVerifyKabiCharterGate = defineCreateObjectAction({
-  objectType: kabiCharterGate,
+  objectType: objKabiCharterGate,
   apiName: "verify-kabi-charter-gate",
   displayName: "Verify Kabi Charter Gate",
+  description: "Evaluates a proposed operation against the Kabi charter rules and records the gate verdict and execution mode.",
   status: "active",
   parameterConfiguration: {
-    gateId: requiredStr(),
-    snapshotId: requiredStr(),
-    gateCode: requiredChoice(KABI_CHARTER_GATES),
-    gateTitle: requiredStr(),
-    adrReference: requiredStr(),
-    invariantSummary: requiredStr(),
-    verdict: requiredChoice(GATE_VERDICTS),
-    failureReason: requiredStr(),
-    executionPlane: requiredChoice(EXECUTION_PLANES),
-    egressPermitted: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    governanceStatus: requiredChoice(GOVERNANCE_STATUSES),
-    evaluatedAt: requiredTs(),
+    gateId: reqStr(),
+    gateVerdict: reqStr(),
+    evaluatedAt: reqTs(),
+    statusLabel: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionIssueGateReceipt = defineCreateObjectAction({
+  objectType: objKabiGateReceipt,
+  apiName: "issue-gate-receipt",
+  displayName: "Issue Gate Receipt",
+  description: "Issues an immutable receipt from a validated charter gate, recording governance status and egress permissions.",
+  status: "active",
+  parameterConfiguration: {
+    receiptId: reqStr(),
+    issuedAt: reqTs(),
+    linkedGateId: reqStr(),
+    statusLabel: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });

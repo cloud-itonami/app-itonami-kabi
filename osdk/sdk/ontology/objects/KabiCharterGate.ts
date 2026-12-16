@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { NutrientFlowSnapshot } from './NutrientFlowSnapshot.js';
 import type { KabiGateReceipt } from './KabiGateReceipt.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,33 +17,38 @@ import type {
 
 export namespace KabiCharterGate {
   export type PropertyKeys =
-    | 'adrReference'
+    | 'canonicalTargetId'
+    | 'createdAt'
     | 'egressPermitted'
     | 'evaluatedAt'
     | 'executionMode'
-    | 'executionPlane'
-    | 'failureReason'
-    | 'gateCode'
     | 'gateId'
-    | 'gateTitle'
+    | 'gateVerdict'
     | 'governanceStatus'
-    | 'invariantSummary'
-    | 'snapshotId'
-    | 'validationDigest'
-    | 'verdict';
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'statusLabel'
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
-    readonly flowSnapshot: $SingleLinkAccessor<NutrientFlowSnapshot>;
-    readonly gateReceipts: KabiGateReceipt.ObjectSet;
+    readonly derivedReceipts: $SingleLinkAccessor<KabiGateReceipt>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AdrReference'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly adrReference: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedAt'
+     */
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -66,33 +70,15 @@ export namespace KabiCharterGate {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionPlane'
-     */
-    readonly executionPlane: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'FailureReason'
-     */
-    readonly failureReason: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'GateCode'
-     */
-    readonly gateCode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GateId'
      */
     readonly gateId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'GateTitle'
+     *   display name: 'GateVerdict'
      */
-    readonly gateTitle: $PropType['string'] | undefined;
+    readonly gateVerdict: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -102,27 +88,39 @@ export namespace KabiCharterGate {
     /**
      *   property status: active
      *
-     *   display name: 'InvariantSummary'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly invariantSummary: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SnapshotId'
+     *   display name: 'ReceiptId'
      */
-    readonly snapshotId: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StatusLabel'
+     */
+    readonly statusLabel: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
+     */
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Verdict'
-     */
-    readonly verdict: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -153,7 +151,7 @@ export interface KabiCharterGate extends $ObjectTypeDefinition {
     strictProps: KabiCharterGate.StrictProps;
     requiredProps: 'gateId';
     apiName: 'KabiCharterGate';
-    description: 'Fail-closed Kabi charter gate (KB1-KB7) enforcing no self-loops/positive capacity, non-destructive pruning, VCG compatibility, Edmonds-Karp parity, ADR-2608130100 Green-Cross, ADR-0093 Credential Cards, and port 8788 / zero-.sh/.mjs hygiene.';
+    description: 'A governance gate that validates whether a proposed operation conforms to the Kabi charter rules before execution.';
     displayName: 'Kabi Charter Gate';
     icon: {
       type: 'blueprint';
@@ -162,14 +160,13 @@ export interface KabiCharterGate extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      KabiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      KabiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      flowSnapshot: $ObjectMetadata.Link<NutrientFlowSnapshot, false>;
-      gateReceipts: $ObjectMetadata.Link<KabiGateReceipt, true>;
+      derivedReceipts: $ObjectMetadata.Link<KabiGateReceipt, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'gateId';
@@ -178,9 +175,15 @@ export interface KabiCharterGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AdrReference'
+       *   display name: 'CanonicalTargetId'
        */
-      adrReference: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedAt'
+       */
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,33 +205,15 @@ export interface KabiCharterGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionPlane'
-       */
-      executionPlane: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FailureReason'
-       */
-      failureReason: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GateCode'
-       */
-      gateCode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GateId'
        */
       gateId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GateTitle'
+       *   display name: 'GateVerdict'
        */
-      gateTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      gateVerdict: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -238,31 +223,43 @@ export interface KabiCharterGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InvariantSummary'
+       *   display name: 'OntologyVerificationState'
        */
-      invariantSummary: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SnapshotId'
+       *   display name: 'ReceiptId'
        */
-      snapshotId: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StatusLabel'
+       */
+      statusLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UpdatedAt'
+       */
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Verdict'
-       */
-      verdict: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.KabiCharterGate';
     status: 'ACTIVE';
-    titleProperty: 'gateCode';
+    titleProperty: 'gateId';
     type: 'object';
     visibility: undefined;
   };

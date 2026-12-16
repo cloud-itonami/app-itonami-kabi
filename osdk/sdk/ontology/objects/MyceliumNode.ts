@@ -2,8 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { HyphaChannel } from './HyphaChannel.js';
-import type { FusionProbeRecord } from './FusionProbeRecord.js';
-import type { NutrientFlowSnapshot } from './NutrientFlowSnapshot.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,32 +19,35 @@ import type {
 
 export namespace MyceliumNode {
   export type PropertyKeys =
-    | 'activeStatus'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'inDegree'
-    | 'nodeDid'
+    | 'hyphaId'
+    | 'isActive'
     | 'nodeId'
-    | 'outDegree'
+    | 'nodeName'
+    | 'nodeRole'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'vcgGroup';
+    | 'validationDigest';
 
   export interface Links {
-    readonly fusionProbes: FusionProbeRecord.ObjectSet;
-    readonly nutrientFlows: NutrientFlowSnapshot.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly outgoingHyphae: HyphaChannel.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly terminatingNode: $SingleLinkAccessor<HyphaChannel>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActiveStatus'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activeStatus: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -72,15 +75,15 @@ export namespace MyceliumNode {
     /**
      *   property status: active
      *
-     *   display name: 'InDegree'
+     *   display name: 'HyphaId'
      */
-    readonly inDegree: $PropType['integer'] | undefined;
+    readonly hyphaId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NodeDid'
+     *   display name: 'IsActive'
      */
-    readonly nodeDid: $PropType['string'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -90,9 +93,27 @@ export namespace MyceliumNode {
     /**
      *   property status: active
      *
-     *   display name: 'OutDegree'
+     *   display name: 'NodeName'
      */
-    readonly outDegree: $PropType['integer'] | undefined;
+    readonly nodeName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'NodeRole'
+     */
+    readonly nodeRole: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -105,12 +126,6 @@ export namespace MyceliumNode {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VcgGroup'
-     */
-    readonly vcgGroup: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -141,7 +156,7 @@ export interface MyceliumNode extends $ObjectTypeDefinition {
     strictProps: MyceliumNode.StrictProps;
     requiredProps: 'nodeId';
     apiName: 'MyceliumNode';
-    description: 'Agent node participating in the Kabi mycelium network with tracked active in/out degrees and VCG identity.';
+    description: 'A node in the mycelial network that serves as an endpoint for hypha channels and a source or sink for nutrient flow.';
     displayName: 'Mycelium Node';
     icon: {
       type: 'blueprint';
@@ -150,15 +165,16 @@ export interface MyceliumNode extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      KabiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      KabiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      fusionProbes: $ObjectMetadata.Link<FusionProbeRecord, true>;
-      nutrientFlows: $ObjectMetadata.Link<NutrientFlowSnapshot, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       outgoingHyphae: $ObjectMetadata.Link<HyphaChannel, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      terminatingNode: $ObjectMetadata.Link<HyphaChannel, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'nodeId';
@@ -167,9 +183,9 @@ export interface MyceliumNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ActiveStatus'
+       *   display name: 'CanonicalTargetId'
        */
-      activeStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,15 +213,15 @@ export interface MyceliumNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InDegree'
+       *   display name: 'HyphaId'
        */
-      inDegree: $PropertyDef<'integer', 'nullable', 'single'>;
+      hyphaId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NodeDid'
+       *   display name: 'IsActive'
        */
-      nodeDid: $PropertyDef<'string', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +231,27 @@ export interface MyceliumNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OutDegree'
+       *   display name: 'NodeName'
        */
-      outDegree: $PropertyDef<'integer', 'nullable', 'single'>;
+      nodeName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'NodeRole'
+       */
+      nodeRole: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,12 +264,6 @@ export interface MyceliumNode extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VcgGroup'
-       */
-      vcgGroup: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.MyceliumNode';
     status: 'ACTIVE';

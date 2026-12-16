@@ -7,11 +7,28 @@ import type {
   ApplyBatchActionOptions,
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
-import type { HyphaChannel } from '../objects/HyphaChannel.js';
 
 export namespace pruneHypha {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    capacity: {
+      displayName: 'Capacity';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    createdAt: {
+      displayName: 'CreatedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
@@ -30,35 +47,65 @@ export namespace pruneHypha {
       nullable: false;
       type: 'string';
     };
+    hyphaId: {
+      displayName: 'HyphaId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     hyphaStatus: {
       displayName: 'HyphaStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    nonDestructivePruned: {
-      displayName: 'NonDestructivePruned';
+    isPruned: {
+      displayName: 'IsPruned';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
     };
-    objectToModifyParameter: {
-      displayName: 'Modify object';
+    lastExtendedAt: {
+      displayName: 'LastExtendedAt';
       multiplicity: false;
       nullable: false;
-      type: ActionMetadata.DataType.Object<HyphaChannel>;
+      type: 'timestamp';
     };
-    prunedAt: {
-      displayName: 'PrunedAt';
+    nodeId: {
+      displayName: 'NodeId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    pruneReason: {
-      displayName: 'PruneReason';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
+    };
+    probeId: {
+      displayName: 'ProbeId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    snapshotId: {
+      displayName: 'SnapshotId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    updatedAt: {
+      displayName: 'UpdatedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     validationDigest: {
       displayName: 'ValidationDigest';
@@ -68,28 +115,50 @@ export namespace pruneHypha {
     };
   };
 
+  /**
+   * Marks an existing hypha channel as pruned, removing it from active nutrient flow computation.
+   */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly capacity: ActionParam.PrimitiveType<'integer'>;
+
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly hyphaId: ActionParam.PrimitiveType<'string'>;
+
     readonly hyphaStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly nonDestructivePruned: ActionParam.PrimitiveType<'boolean'>;
+    readonly isPruned?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly objectToModifyParameter: ActionParam.ObjectType<HyphaChannel>;
+    readonly lastExtendedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly prunedAt: ActionParam.PrimitiveType<'string'>;
+    readonly nodeId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly pruneReason: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly probeId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly snapshotId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
+    /**
+     * Marks an existing hypha channel as pruned, removing it from active nutrient flow computation.
+     */
     applyAction<OP extends ApplyActionOptions>(
       args: pruneHypha.Params,
       options?: OP,
@@ -103,26 +172,39 @@ export namespace pruneHypha {
 }
 
 /**
+ * Marks an existing hypha channel as pruned, removing it from active nutrient flow computation.
  *
+ * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
+ * can change the behavior of the applied action. If prefills are configured, null prevents them
+ * from being applied. If a parameter modifies an object's property, null will clear the data from
+ * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"integer">} capacity
+ * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} hyphaId
  * @param {ActionParam.PrimitiveType<"string">} hyphaStatus
- * @param {ActionParam.PrimitiveType<"boolean">} nonDestructivePruned
- * @param {ActionParam.ObjectType<HyphaChannel>} objectToModifyParameter
- * @param {ActionParam.PrimitiveType<"string">} prunedAt
- * @param {ActionParam.PrimitiveType<"string">} pruneReason
+ * @param {ActionParam.PrimitiveType<"boolean">} [isPruned]
+ * @param {ActionParam.PrimitiveType<"timestamp">} lastExtendedAt
+ * @param {ActionParam.PrimitiveType<"string">} [nodeId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [probeId]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [snapshotId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface pruneHypha extends ActionDefinition<pruneHypha.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'pruneHypha';
-    description: '';
+    description: 'Marks an existing hypha channel as pruned, removing it from active nutrient flow computation.';
     displayName: 'Prune Hypha';
     modifiedEntities: {
       HyphaChannel: {
-        created: false;
-        modified: true;
+        created: true;
+        modified: false;
       };
     };
     parameters: pruneHypha.ParamsDefinition;

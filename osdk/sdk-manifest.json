@@ -1,43 +1,46 @@
 {
-  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-kabi-v1",
-  "ontologyApiName": "cloudItonamiKabi",
-  "ontologySha256": "7318d6f20557cf52f944a7a0a994287cb8982608ed377ba6b59b6254d44a2918",
-  "ontologyMetadataSha256": "2c6acb1d185393c30ef9c4303508065b2ce28d308dc896a1f83d8149867de32b",
-  "sdkTreeSha256": "9d7086de216665af2bc16f17d0ba2b56270c02c07a0900802554ed7c35871c14",
-  "sdkSha256": "44bb667839b6306874b12394b31ce5d720f85a6d20ba32fe66022f01442c988c",
-  "fileCount": 19,
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kabi-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiKabi",
+  "ontologySha256": "6d230b32fcaf5a3e2875fdff469a93c06cef4a6c2c3a60aad23f4f2a00795717",
+  "ontologyMetadataSha256": "203565864a75a0d5bba893c382f3eb7303bbcad17c4a004a3db33c18e21d3672",
+  "sdkTreeSha256": "9a30e194ec35b653f5e5e93df45a1428003d1f47c1554115eb24181bc200c322",
+  "fileCount": 22,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
-      "sha256": "24a1e2a6d78e273c8c7e465a90d05d0a7d6ff9d5aa71bbe6caeed0aa57509a1b"
+      "sha256": "5518069429c179c98a45e3689ff617982476a39630e6a48307fb261d9703f289"
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "6aa4ce93bbf383b40d6fd13403649df091c9f1054a9fa29d2d2870a53ff3a460"
+      "sha256": "0e3dff0ee92a958373c88312f00d73b316b5e627756257ef917b7404f5dc4715"
     },
     {
       "path": "sdk/ontology/actions.ts",
-      "sha256": "6c6a7544a0eba0a0a20571d7f11d3cdd8c5af7fbc5b5ee846e5fbfc1840c79ba"
+      "sha256": "461497ffad4d07d0e2ed7655d7d703f030ee799bd202d9bb0718d8217f83decb"
     },
     {
       "path": "sdk/ontology/actions/computeNutrientFlow.ts",
-      "sha256": "b4ca8ebb424decd06867b481243af74202b0559525a20907275adb841fc0a6e6"
+      "sha256": "e26bc28627ca9f03054cd3dfa3e8dc06640a1b76c4ee86799744ebfe4b360fe5"
     },
     {
       "path": "sdk/ontology/actions/extendHypha.ts",
-      "sha256": "2b2b2884defd83f1581dafba39a5f61d94744a7e6c7e91fd139a1c77128a08f9"
+      "sha256": "15f67937f61fa9af8aae635e8ac149317fa21c7b160b3d225aa50c2989bd86bb"
+    },
+    {
+      "path": "sdk/ontology/actions/issueGateReceipt.ts",
+      "sha256": "563f3dff5e74f98425265522a4a446f11e0462c3993a77fc42bd0f1cf1d66583"
     },
     {
       "path": "sdk/ontology/actions/pruneHypha.ts",
-      "sha256": "1a81cdc370933113ad159c8c1758964e1296e12785502704fc250fac3212dbb0"
+      "sha256": "7ca98bf11d492d1e7f62e70ddb8ff9f953a9d10f878a0d2ee8ef125a9314e1d4"
     },
     {
       "path": "sdk/ontology/actions/recordFusionProbe.ts",
-      "sha256": "5102634d827e994394cd3495682346aa907071d0847fdcc4c548d0830f192402"
+      "sha256": "6b1a653cfa153ecac8aaebca9e98975d6d5461be6548a071f58cdf32d33fe502"
     },
     {
       "path": "sdk/ontology/actions/verifyKabiCharterGate.ts",
-      "sha256": "c98799b29dd3996dd16eca33da7b4610ddc1ecefdbe0c17ff4434a637569620c"
+      "sha256": "f5ade8d7464679340079a4e43bcdcfdf11281d50fd38c4ed74a01ab4c1741bcb"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -45,39 +48,47 @@
     },
     {
       "path": "sdk/ontology/interfaces.ts",
-      "sha256": "28bcb5cf93eea2ebc6044e7b6b05f9e9cc8b8cd876ec650af62c43ac24204078"
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
     },
     {
-      "path": "sdk/ontology/interfaces/KabiGovernedArtifact.ts",
-      "sha256": "7068d7be2b321abcc48cc484de3fd39a801f79f2f49fd37efbcd2c0e4008192f"
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "b778dc215e68b13e209e9b8c99505e482c2c9eba272ca88ae0d63780803b5cb3"
+      "sha256": "c63590c07582e5bbfcb5c913febb54dcf2cd47440ce6913720ff504d44599a28"
     },
     {
       "path": "sdk/ontology/objects/FusionProbeRecord.ts",
-      "sha256": "f8c5813d4c27e52abe1072c50a6fd327e3bfc3bfcdc29197e436c5207f35fc0d"
+      "sha256": "27df3fbe5b68d537e96004c589608750536afded4a2b0b9a1c228e2ba18a28a9"
     },
     {
       "path": "sdk/ontology/objects/HyphaChannel.ts",
-      "sha256": "3e1c836ea910fa5d275fc7d71d0a8087ad8b13041000b8b37498bfc5cae31487"
+      "sha256": "ff60e9b1bba91b4c9a5d976c6fbe41126b58301580984b96a29f30f1b9afcc06"
     },
     {
       "path": "sdk/ontology/objects/KabiCharterGate.ts",
-      "sha256": "da86057b364deba8bd1dfd9284b892fa90619f33b77f22017c27b2bf8e4e24eb"
+      "sha256": "91715e2a083150f34ed594b124f66af9067b4ce5dd53a8241c256e6b0733e513"
     },
     {
       "path": "sdk/ontology/objects/KabiGateReceipt.ts",
-      "sha256": "af15f2a202450b859a604edb627741a43c94998588a0f674f6f499be8d097534"
+      "sha256": "d2b99f36af97de5a808c38a02f2438f029f0143b6b28d9435b0b1907f86dcb01"
     },
     {
       "path": "sdk/ontology/objects/MyceliumNode.ts",
-      "sha256": "ecbfcc96df7cd7c71043ea1a91e56e3f4ed276a45b5c539f958ada43991ef500"
+      "sha256": "c48d3795175da0acba2ff72c3224ab64254de5578147e1595df6682877fe7d75"
     },
     {
       "path": "sdk/ontology/objects/NutrientFlowSnapshot.ts",
-      "sha256": "e54bd6e444a25534d3658e8344955cc8028f311e3f23ddc0f1821a29385185e9"
+      "sha256": "afb22d928ad353a5bf0239163c876f6f6466cb683042ecba87a35670abfe48f6"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "1424a8b7a46eec8de4808cb8fdef11f62638d4f853fa883f20922c81cf79b980"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "ef33be1006cfc4ea55346c1678c115c4f288b9a9188129755ba53d9d9c0ce969"
     },
     {
       "path": "sdk/ontology/queries.ts",
