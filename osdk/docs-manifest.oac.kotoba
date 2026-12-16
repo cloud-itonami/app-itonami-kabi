@@ -1,0 +1,18 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-kabi
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.kabimyceliumnetwork.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-kabi")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 1)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 5284)
+    (:md/sha256 "8caa18b8cf2e973f17b3d13be90d913b10853123a052c269298cb3e143db2006"))
+
+)

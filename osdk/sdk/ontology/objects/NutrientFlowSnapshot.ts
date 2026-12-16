@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MyceliumNode } from './MyceliumNode.js';
-import type { KabiCharterGate } from './KabiCharterGate.js';
+import type { HyphaChannel } from './HyphaChannel.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,45 +17,32 @@ import type {
 
 export namespace NutrientFlowSnapshot {
   export type PropertyKeys =
-    | 'activeHyphaCount'
-    | 'algorithm'
-    | 'augmentingPathsJson'
+    | 'canonicalTargetId'
     | 'computedAt'
-    | 'domainParityVerified'
+    | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'executionPlane'
     | 'governanceStatus'
-    | 'maxFlow'
+    | 'maxFlowValue'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'sinkNodeId'
     | 'snapshotId'
     | 'sourceNodeId'
+    | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly charterGates: KabiCharterGate.ObjectSet;
-    readonly sourceNode: $SingleLinkAccessor<MyceliumNode>;
+    readonly flowHyphae: HyphaChannel.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActiveHyphaCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activeHyphaCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Algorithm'
-     */
-    readonly algorithm: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'AugmentingPathsJson'
-     */
-    readonly augmentingPathsJson: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -66,9 +52,9 @@ export namespace NutrientFlowSnapshot {
     /**
      *   property status: active
      *
-     *   display name: 'DomainParityVerified'
+     *   display name: 'CreatedAt'
      */
-    readonly domainParityVerified: $PropType['boolean'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -84,21 +70,27 @@ export namespace NutrientFlowSnapshot {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionPlane'
-     */
-    readonly executionPlane: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaxFlow'
+     *   display name: 'MaxFlowValue'
      */
-    readonly maxFlow: $PropType['integer'] | undefined;
+    readonly maxFlowValue: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,6 +109,12 @@ export namespace NutrientFlowSnapshot {
      *   display name: 'SourceNodeId'
      */
     readonly sourceNodeId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
+     */
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -153,7 +151,7 @@ export interface NutrientFlowSnapshot extends $ObjectTypeDefinition {
     strictProps: NutrientFlowSnapshot.StrictProps;
     requiredProps: 'snapshotId';
     apiName: 'NutrientFlowSnapshot';
-    description: 'Deterministic Edmonds-Karp maximum nutrient flow computation snapshot from sourceNodeId to sinkNodeId over active HyphaChannels with src/domain/index.ts parity.';
+    description: 'A point-in-time snapshot of maximum nutrient flow computed via Edmonds-Karp across active hypha channels.';
     displayName: 'Nutrient Flow Snapshot';
     icon: {
       type: 'blueprint';
@@ -162,14 +160,13 @@ export interface NutrientFlowSnapshot extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      KabiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      KabiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      charterGates: $ObjectMetadata.Link<KabiCharterGate, true>;
-      sourceNode: $ObjectMetadata.Link<MyceliumNode, false>;
+      flowHyphae: $ObjectMetadata.Link<HyphaChannel, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'snapshotId';
@@ -178,21 +175,9 @@ export interface NutrientFlowSnapshot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ActiveHyphaCount'
+       *   display name: 'CanonicalTargetId'
        */
-      activeHyphaCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Algorithm'
-       */
-      algorithm: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'AugmentingPathsJson'
-       */
-      augmentingPathsJson: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +187,9 @@ export interface NutrientFlowSnapshot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DomainParityVerified'
+       *   display name: 'CreatedAt'
        */
-      domainParityVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,21 +205,27 @@ export interface NutrientFlowSnapshot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionPlane'
-       */
-      executionPlane: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaxFlow'
+       *   display name: 'MaxFlowValue'
        */
-      maxFlow: $PropertyDef<'integer', 'nullable', 'single'>;
+      maxFlowValue: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -253,6 +244,12 @@ export interface NutrientFlowSnapshot extends $ObjectTypeDefinition {
        *   display name: 'SourceNodeId'
        */
       sourceNodeId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UpdatedAt'
+       */
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

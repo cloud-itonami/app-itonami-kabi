@@ -17,37 +17,37 @@ import type {
 
 export namespace KabiGateReceipt {
   export type PropertyKeys =
-    | 'actor'
-    | 'dryRunDigest'
+    | 'canonicalTargetId'
+    | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'executionPlane'
-    | 'gateCode'
-    | 'gateId'
     | 'governanceStatus'
+    | 'issuedAt'
+    | 'linkedGateId'
+    | 'ontologyVerificationState'
     | 'receiptId'
-    | 'recordedAt'
-    | 'targetId'
-    | 'validationDigest'
-    | 'verdict';
+    | 'repositoryAnchorId'
+    | 'statusLabel'
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
-    readonly charterGate: $SingleLinkAccessor<KabiCharterGate>;
+    readonly sourceGates: KabiCharterGate.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Actor'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actor: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DryRunDigest'
+     *   display name: 'CreatedAt'
      */
-    readonly dryRunDigest: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -63,27 +63,27 @@ export namespace KabiGateReceipt {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionPlane'
-     */
-    readonly executionPlane: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'GateCode'
-     */
-    readonly gateCode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'GateId'
-     */
-    readonly gateId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IssuedAt'
+     */
+    readonly issuedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LinkedGateId'
+     */
+    readonly linkedGateId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -93,27 +93,27 @@ export namespace KabiGateReceipt {
     /**
      *   property status: active
      *
-     *   display name: 'RecordedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly recordedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetId'
+     *   display name: 'StatusLabel'
      */
-    readonly targetId: $PropType['string'] | undefined;
+    readonly statusLabel: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
+     */
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Verdict'
-     */
-    readonly verdict: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -144,7 +144,7 @@ export interface KabiGateReceipt extends $ObjectTypeDefinition {
     strictProps: KabiGateReceipt.StrictProps;
     requiredProps: 'receiptId';
     apiName: 'KabiGateReceipt';
-    description: 'Verifiable admission and execution receipt for a Kabi charter gate under VALIDATE_ONLY -> VALIDATE_AND_EXECUTE.';
+    description: 'An immutable receipt recording the outcome of a charter gate evaluation, including governance status and execution authorization.';
     displayName: 'Kabi Gate Receipt';
     icon: {
       type: 'blueprint';
@@ -153,13 +153,13 @@ export interface KabiGateReceipt extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      KabiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      KabiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      charterGate: $ObjectMetadata.Link<KabiCharterGate, false>;
+      sourceGates: $ObjectMetadata.Link<KabiCharterGate, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'receiptId';
@@ -168,15 +168,15 @@ export interface KabiGateReceipt extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Actor'
+       *   display name: 'CanonicalTargetId'
        */
-      actor: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DryRunDigest'
+       *   display name: 'CreatedAt'
        */
-      dryRunDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,27 +192,27 @@ export interface KabiGateReceipt extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionPlane'
-       */
-      executionPlane: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GateCode'
-       */
-      gateCode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GateId'
-       */
-      gateId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IssuedAt'
+       */
+      issuedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LinkedGateId'
+       */
+      linkedGateId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -222,31 +222,31 @@ export interface KabiGateReceipt extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RecordedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      recordedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetId'
+       *   display name: 'StatusLabel'
        */
-      targetId: $PropertyDef<'string', 'nullable', 'single'>;
+      statusLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UpdatedAt'
+       */
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Verdict'
-       */
-      verdict: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.KabiGateReceipt';
     status: 'ACTIVE';
-    titleProperty: 'gateCode';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };

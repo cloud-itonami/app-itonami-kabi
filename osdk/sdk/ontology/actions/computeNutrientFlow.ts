@@ -11,35 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace computeNutrientFlow {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    activeHyphaCount: {
-      displayName: 'ActiveHyphaCount';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    algorithm: {
-      displayName: 'Algorithm';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    augmentingPathsJson: {
-      displayName: 'AugmentingPathsJson';
-      multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     computedAt: {
       displayName: 'ComputedAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
     };
-    domainParityVerified: {
-      displayName: 'DomainParityVerified';
+    createdAt: {
+      displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
+      type: 'timestamp';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -53,23 +41,29 @@ export namespace computeNutrientFlow {
       nullable: false;
       type: 'string';
     };
-    executionPlane: {
-      displayName: 'ExecutionPlane';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    maxFlow: {
-      displayName: 'MaxFlow';
+    maxFlowValue: {
+      displayName: 'MaxFlowValue';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'double';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     sinkNodeId: {
       displayName: 'SinkNodeId';
@@ -89,6 +83,12 @@ export namespace computeNutrientFlow {
       nullable: false;
       type: 'string';
     };
+    updatedAt: {
+      displayName: 'UpdatedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     validationDigest: {
       displayName: 'ValidationDigest';
       multiplicity: false;
@@ -97,26 +97,27 @@ export namespace computeNutrientFlow {
     };
   };
 
+  /**
+   * Computes maximum nutrient flow from source to sink using Edmonds-Karp over active hypha channels and stores the result as a snapshot.
+   */
   export interface Params {
-    readonly activeHyphaCount: ActionParam.PrimitiveType<'integer'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly algorithm: ActionParam.PrimitiveType<'string'>;
+    readonly computedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly augmentingPathsJson: ActionParam.PrimitiveType<'string'>;
-
-    readonly computedAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly domainParityVerified: ActionParam.PrimitiveType<'boolean'>;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly executionPlane: ActionParam.PrimitiveType<'string'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly maxFlow: ActionParam.PrimitiveType<'integer'>;
+    readonly maxFlowValue: ActionParam.PrimitiveType<'double'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly sinkNodeId: ActionParam.PrimitiveType<'string'>;
 
@@ -124,11 +125,16 @@ export namespace computeNutrientFlow {
 
     readonly sourceNodeId: ActionParam.PrimitiveType<'string'>;
 
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
+    /**
+     * Computes maximum nutrient flow from source to sink using Edmonds-Karp over active hypha channels and stores the result as a snapshot.
+     */
     applyAction<OP extends ApplyActionOptions>(
       args: computeNutrientFlow.Params,
       options?: OP,
@@ -142,26 +148,31 @@ export namespace computeNutrientFlow {
 }
 
 /**
+ * Computes maximum nutrient flow from source to sink using Edmonds-Karp over active hypha channels and stores the result as a snapshot.
  *
- * @param {ActionParam.PrimitiveType<"integer">} activeHyphaCount
- * @param {ActionParam.PrimitiveType<"string">} algorithm
- * @param {ActionParam.PrimitiveType<"string">} augmentingPathsJson
- * @param {ActionParam.PrimitiveType<"timestamp">} computedAt
- * @param {ActionParam.PrimitiveType<"boolean">} domainParityVerified
+ * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
+ * can change the behavior of the applied action. If prefills are configured, null prevents them
+ * from being applied. If a parameter modifies an object's property, null will clear the data from
+ * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [computedAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} executionPlane
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} maxFlow
+ * @param {ActionParam.PrimitiveType<"double">} maxFlowValue
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} sinkNodeId
  * @param {ActionParam.PrimitiveType<"string">} snapshotId
  * @param {ActionParam.PrimitiveType<"string">} sourceNodeId
+ * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface computeNutrientFlow extends ActionDefinition<computeNutrientFlow.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'computeNutrientFlow';
-    description: '';
+    description: 'Computes maximum nutrient flow from source to sink using Edmonds-Karp over active hypha channels and stores the result as a snapshot.';
     displayName: 'Compute Nutrient Flow';
     modifiedEntities: {
       NutrientFlowSnapshot: {

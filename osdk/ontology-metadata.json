@@ -2,7 +2,7 @@
   "actionTypes": {
     "compute-nutrient-flow": {
       "apiName": "compute-nutrient-flow",
-      "description": "",
+      "description": "Computes maximum nutrient flow from source to sink using Edmonds-Karp over active hypha channels and stores the result as a snapshot.",
       "displayName": "Compute Nutrient Flow",
       "operations": [
         {
@@ -11,31 +11,13 @@
         }
       ],
       "parameters": {
-        "activeHyphaCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "ActiveHyphaCount",
-          "required": true,
-          "typeClasses": []
-        },
-        "algorithm": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Algorithm",
-          "required": true,
-          "typeClasses": []
-        },
-        "augmentingPathsJson": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "AugmentingPathsJson",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "computedAt": {
@@ -44,15 +26,15 @@
           },
           "description": "",
           "displayName": "ComputedAt",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
-        "domainParityVerified": {
+        "createdAt": {
           "dataType": {
-            "type": "boolean"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "DomainParityVerified",
+          "displayName": "CreatedAt",
           "required": true,
           "typeClasses": []
         },
@@ -84,33 +66,6 @@
                   {
                     "displayName": "VALIDATE_AND_EXECUTE",
                     "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "executionPlane": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionPlane",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "awai-vm-linux",
-                    "value": "awai-vm-linux"
-                  },
-                  {
-                    "displayName": "21mbp-node24",
-                    "value": "21mbp-node24"
                   }
                 ],
                 "otherValuesAllowed": false,
@@ -154,13 +109,31 @@
             }
           }
         },
-        "maxFlow": {
+        "maxFlowValue": {
           "dataType": {
-            "type": "integer"
+            "type": "double"
           },
           "description": "",
-          "displayName": "MaxFlow",
+          "displayName": "MaxFlowValue",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "sinkNodeId": {
@@ -190,6 +163,15 @@
           "required": true,
           "typeClasses": []
         },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
         "validationDigest": {
           "dataType": {
             "type": "string"
@@ -205,7 +187,7 @@
     },
     "extend-hypha": {
       "apiName": "extend-hypha",
-      "description": "",
+      "description": "Creates a new one-directional hypha channel from a source node to a target node with a specified positive integer capacity.",
       "displayName": "Extend Hypha",
       "operations": [
         {
@@ -214,6 +196,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "capacity": {
           "dataType": {
             "type": "integer"
@@ -268,14 +259,393 @@
             }
           }
         },
-        "fromNodeId": {
+        "governanceStatus": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "FromNodeId",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "hyphaId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "HyphaId",
           "required": true,
           "typeClasses": []
+        },
+        "hyphaStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "HyphaStatus",
+          "required": true,
+          "typeClasses": []
+        },
+        "isPruned": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsPruned",
+          "required": false,
+          "typeClasses": []
+        },
+        "lastExtendedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastExtendedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "nodeId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "NodeId",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "probeId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ProbeId",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "snapshotId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SnapshotId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.extend-hypha",
+      "status": "ACTIVE"
+    },
+    "issue-gate-receipt": {
+      "apiName": "issue-gate-receipt",
+      "description": "Issues an immutable receipt from a validated charter gate, recording governance status and egress permissions.",
+      "displayName": "Issue Gate Receipt",
+      "operations": [
+        {
+          "objectTypeApiName": "KabiGateReceipt",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "issuedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "IssuedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "linkedGateId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "LinkedGateId",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "receiptId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReceiptId",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "statusLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "StatusLabel",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.issue-gate-receipt",
+      "status": "ACTIVE"
+    },
+    "prune-hypha": {
+      "apiName": "prune-hypha",
+      "description": "Marks an existing hypha channel as pruned, removing it from active nutrient flow computation.",
+      "displayName": "Prune Hypha",
+      "operations": [
+        {
+          "objectTypeApiName": "HyphaChannel",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "capacity": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "Capacity",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
         },
         "governanceStatus": {
           "dataType": {
@@ -321,15 +691,6 @@
           "required": true,
           "typeClasses": []
         },
-        "hyphaRkey": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "HyphaRkey",
-          "required": true,
-          "typeClasses": []
-        },
         "hyphaStatus": {
           "dataType": {
             "type": "string"
@@ -337,238 +698,78 @@
           "description": "",
           "displayName": "HyphaStatus",
           "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "active",
-                    "value": "active"
-                  },
-                  {
-                    "displayName": "pruned",
-                    "value": "pruned"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "hyphaUri": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "HyphaUri",
-          "required": true,
           "typeClasses": []
         },
-        "localOnlyStorageKey": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "LocalOnlyStorageKey",
-          "required": true,
-          "typeClasses": []
-        },
-        "nonDestructivePruned": {
+        "isPruned": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "NonDestructivePruned",
+          "displayName": "IsPruned",
+          "required": false,
+          "typeClasses": []
+        },
+        "lastExtendedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastExtendedAt",
           "required": true,
           "typeClasses": []
         },
-        "pruneReason": {
+        "nodeId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PruneReason",
-          "required": true,
+          "displayName": "NodeId",
+          "required": false,
           "typeClasses": []
         },
-        "prunedAt": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PrunedAt",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "toNodeId": {
+        "probeId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ToNodeId",
-          "required": true,
+          "displayName": "ProbeId",
+          "required": false,
           "typeClasses": []
         },
-        "validationDigest": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.extend-hypha",
-      "status": "ACTIVE"
-    },
-    "prune-hypha": {
-      "apiName": "prune-hypha",
-      "description": "",
-      "displayName": "Prune Hypha",
-      "operations": [
-        {
-          "objectTypeApiName": "HyphaChannel",
-          "type": "modifyObject"
-        }
-      ],
-      "parameters": {
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
-        "executionMode": {
+        "snapshotId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "hyphaStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "HyphaStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "active",
-                    "value": "active"
-                  },
-                  {
-                    "displayName": "pruned",
-                    "value": "pruned"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "nonDestructivePruned": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "NonDestructivePruned",
-          "required": true,
+          "displayName": "SnapshotId",
+          "required": false,
           "typeClasses": []
         },
-        "objectToModifyParameter": {
+        "updatedAt": {
           "dataType": {
-            "objectApiName": "HyphaChannel",
-            "objectTypeApiName": "HyphaChannel",
-            "type": "object"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "Modify object",
-          "required": true,
-          "typeClasses": []
-        },
-        "pruneReason": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PruneReason",
-          "required": true,
-          "typeClasses": []
-        },
-        "prunedAt": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PrunedAt",
-          "required": true,
+          "displayName": "UpdatedAt",
+          "required": false,
           "typeClasses": []
         },
         "validationDigest": {
@@ -586,7 +787,7 @@
     },
     "record-fusion-probe": {
       "apiName": "record-fusion-probe",
-      "description": "",
+      "description": "Records a fusion compatibility test between two hypha tips, evaluating VCG match and storing the outcome.",
       "displayName": "Record Fusion Probe",
       "operations": [
         {
@@ -595,12 +796,21 @@
         }
       ],
       "parameters": {
-        "compatible": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "Compatible",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
           "required": true,
           "typeClasses": []
         },
@@ -640,6 +850,15 @@
             }
           }
         },
+        "fusionOutcome": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FusionOutcome",
+          "required": true,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -675,32 +894,23 @@
             }
           }
         },
-        "outcome": {
+        "isCompatible": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsCompatible",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Outcome",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "fused",
-                    "value": "fused"
-                  },
-                  {
-                    "displayName": "heterokaryonIncompatible",
-                    "value": "heterokaryonIncompatible"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
         },
         "probeId": {
           "dataType": {
@@ -708,15 +918,6 @@
           },
           "description": "",
           "displayName": "ProbeId",
-          "required": true,
-          "typeClasses": []
-        },
-        "probeRkey": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ProbeRkey",
           "required": true,
           "typeClasses": []
         },
@@ -729,22 +930,22 @@
           "required": true,
           "typeClasses": []
         },
-        "tipA": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TipA",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
-        "tipB": {
+        "updatedAt": {
           "dataType": {
-            "type": "string"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "TipB",
-          "required": true,
+          "displayName": "UpdatedAt",
+          "required": false,
           "typeClasses": []
         },
         "validationDigest": {
@@ -756,21 +957,12 @@
           "required": true,
           "typeClasses": []
         },
-        "vcgA": {
+        "vcgGroup": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "VcgA",
-          "required": true,
-          "typeClasses": []
-        },
-        "vcgB": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "VcgB",
+          "displayName": "VcgGroup",
           "required": true,
           "typeClasses": []
         }
@@ -780,7 +972,7 @@
     },
     "verify-kabi-charter-gate": {
       "apiName": "verify-kabi-charter-gate",
-      "description": "",
+      "description": "Evaluates a proposed operation against the Kabi charter rules and records the gate verdict and execution mode.",
       "displayName": "Verify Kabi Charter Gate",
       "operations": [
         {
@@ -789,12 +981,21 @@
         }
       ],
       "parameters": {
-        "adrReference": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AdrReference",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
           "required": true,
           "typeClasses": []
         },
@@ -843,89 +1044,6 @@
             }
           }
         },
-        "executionPlane": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionPlane",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "awai-vm-linux",
-                    "value": "awai-vm-linux"
-                  },
-                  {
-                    "displayName": "21mbp-node24",
-                    "value": "21mbp-node24"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "failureReason": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FailureReason",
-          "required": true,
-          "typeClasses": []
-        },
-        "gateCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GateCode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "KB1",
-                    "value": "KB1"
-                  },
-                  {
-                    "displayName": "KB2",
-                    "value": "KB2"
-                  },
-                  {
-                    "displayName": "KB3",
-                    "value": "KB3"
-                  },
-                  {
-                    "displayName": "KB4",
-                    "value": "KB4"
-                  },
-                  {
-                    "displayName": "KB5",
-                    "value": "KB5"
-                  },
-                  {
-                    "displayName": "KB6",
-                    "value": "KB6"
-                  },
-                  {
-                    "displayName": "KB7",
-                    "value": "KB7"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
         "gateId": {
           "dataType": {
             "type": "string"
@@ -935,12 +1053,12 @@
           "required": true,
           "typeClasses": []
         },
-        "gateTitle": {
+        "gateVerdict": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "GateTitle",
+          "displayName": "GateVerdict",
           "required": true,
           "typeClasses": []
         },
@@ -979,22 +1097,49 @@
             }
           }
         },
-        "invariantSummary": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "InvariantSummary",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "receiptId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReceiptId",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "statusLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "StatusLabel",
           "required": true,
           "typeClasses": []
         },
-        "snapshotId": {
+        "updatedAt": {
           "dataType": {
-            "type": "string"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "SnapshotId",
-          "required": true,
+          "displayName": "UpdatedAt",
+          "required": false,
           "typeClasses": []
         },
         "validationDigest": {
@@ -1005,33 +1150,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "verdict": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Verdict",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "rejected",
-                    "value": "rejected"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
         }
       },
       "rid": "ri.action.verify-kabi-charter-gate",
@@ -1040,117 +1158,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "KabiGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress flag; defaults to false (fail-closed, zero network egress).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.KabiGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode (VALIDATE_ONLY or VALIDATE_AND_EXECUTE).",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.KabiGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance status.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.KabiGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "Canonical SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.KabiGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "KabiGovernedArtifact",
-      "description": "Common interface for cloud-itonami/app-itonami-kabi (Kabi カビ) mycelium network objects governed under charter gates KB1-KB7, Green-Cross (ADR-2608130100), and Credential Cards (ADR-0093).",
-      "displayName": "Kabi Governed Artifact",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
+      "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress flag; defaults to false (fail-closed, zero network egress).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.KabiGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode (VALIDATE_ONLY or VALIDATE_AND_EXECUTE).",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.KabiGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance status.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.KabiGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "Canonical SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.KabiGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.KabiGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "FusionProbeRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "KabiGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1159,12 +1269,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "tipANode",
-          "cardinality": "ONE",
-          "displayName": "Tip A Node",
-          "foreignKeyPropertyApiName": "tipA",
-          "linkTypeRid": "ri.MyceliumNode.node-to-fusion-probes.FusionProbeRecord",
-          "objectTypeApiName": "MyceliumNode",
+          "apiName": "testedHyphae",
+          "cardinality": "MANY",
+          "displayName": "testedHyphae",
+          "linkTypeRid": "ri.FusionProbeRecord.fusion-probe-tests-hypha.HyphaChannel",
+          "objectTypeApiName": "HyphaChannel",
           "status": "ACTIVE"
         }
       ],
@@ -1172,7 +1281,7 @@
         "aliases": [],
         "apiName": "FusionProbeRecord",
         "datasources": [],
-        "description": "Recorded anastomosis compatibility probe (cloud.itonami.apps.kabi.fusionProbe) comparing VCG groups of two distinct hypha tips.",
+        "description": "A record of a fusion compatibility test between two hypha tips, capturing the VCG (vegetative compatibility group) outcome.",
         "displayName": "Fusion Probe Record",
         "icon": {
           "color": "#2D72D2",
@@ -1182,12 +1291,24 @@
         "pluralDisplayName": "",
         "primaryKey": "probeId",
         "properties": {
-          "compatible": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "Compatible",
-            "rid": "ri.FusionProbeRecord.compatible",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FusionProbeRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.FusionProbeRecord.createdAt",
             "status": {
               "type": "active"
             },
@@ -1218,6 +1339,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "fusionOutcome": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FusionOutcome",
+            "rid": "ri.FusionProbeRecord.fusionOutcome",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1230,12 +1363,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "outcome": {
+          "isCompatible": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsCompatible",
+            "rid": "ri.FusionProbeRecord.isCompatible",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Outcome",
-            "rid": "ri.FusionProbeRecord.outcome",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FusionProbeRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1254,18 +1399,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "probeRkey": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ProbeRkey",
-            "rid": "ri.FusionProbeRecord.probeRkey",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "probedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1278,24 +1411,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "tipA": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TipA",
-            "rid": "ri.FusionProbeRecord.tipA",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FusionProbeRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "tipB": {
+          "updatedAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "TipB",
-            "rid": "ri.FusionProbeRecord.tipB",
+            "displayName": "UpdatedAt",
+            "rid": "ri.FusionProbeRecord.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1314,24 +1447,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "vcgA": {
+          "vcgGroup": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "VcgA",
-            "rid": "ri.FusionProbeRecord.vcgA",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "vcgB": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "VcgB",
-            "rid": "ri.FusionProbeRecord.vcgB",
+            "displayName": "VcgGroup",
+            "rid": "ri.FusionProbeRecord.vcgGroup",
             "status": {
               "type": "active"
             },
@@ -1348,7 +1469,7 @@
     "HyphaChannel": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "KabiGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1357,12 +1478,38 @@
       },
       "linkTypes": [
         {
-          "apiName": "fromNode",
+          "apiName": "originatingNode",
           "cardinality": "ONE",
-          "displayName": "From Node",
-          "foreignKeyPropertyApiName": "fromNodeId",
-          "linkTypeRid": "ri.MyceliumNode.node-to-outgoing-hyphae.HyphaChannel",
+          "displayName": "originatingNode",
+          "foreignKeyPropertyApiName": "nodeId",
+          "linkTypeRid": "ri.MyceliumNode.hypha-originates-from.HyphaChannel",
           "objectTypeApiName": "MyceliumNode",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "incomingHyphae",
+          "cardinality": "MANY",
+          "displayName": "incomingHyphae",
+          "linkTypeRid": "ri.HyphaChannel.hypha-terminates-at.MyceliumNode",
+          "objectTypeApiName": "MyceliumNode",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "testingProbe",
+          "cardinality": "ONE",
+          "displayName": "testingProbe",
+          "foreignKeyPropertyApiName": "probeId",
+          "linkTypeRid": "ri.FusionProbeRecord.fusion-probe-tests-hypha.HyphaChannel",
+          "objectTypeApiName": "FusionProbeRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "flowSnapshot",
+          "cardinality": "ONE",
+          "displayName": "flowSnapshot",
+          "foreignKeyPropertyApiName": "snapshotId",
+          "linkTypeRid": "ri.NutrientFlowSnapshot.nutrient-flow-uses-hypha.HyphaChannel",
+          "objectTypeApiName": "NutrientFlowSnapshot",
           "status": "ACTIVE"
         }
       ],
@@ -1370,7 +1517,7 @@
         "aliases": [],
         "apiName": "HyphaChannel",
         "datasources": [],
-        "description": "Directed mycelium channel (cloud.itonami.apps.kabi.hypha) from fromNodeId to toNodeId with positive integer nutrient capacity and non-destructive pruning.",
+        "description": "A one-directional hypha strand connecting two mycelium nodes, carrying a positive integer capacity for nutrient transport.",
         "displayName": "Hypha Channel",
         "icon": {
           "color": "#2D72D2",
@@ -1380,6 +1527,18 @@
         "pluralDisplayName": "",
         "primaryKey": "hyphaId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.HyphaChannel.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "capacity": {
             "dataType": {
               "type": "integer"
@@ -1428,18 +1587,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fromNodeId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FromNodeId",
-            "rid": "ri.HyphaChannel.fromNodeId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1464,18 +1611,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hyphaRkey": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "HyphaRkey",
-            "rid": "ri.HyphaChannel.hyphaRkey",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "hyphaStatus": {
             "dataType": {
               "type": "string"
@@ -1488,72 +1623,96 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hyphaUri": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "HyphaUri",
-            "rid": "ri.HyphaChannel.hyphaUri",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "localOnlyStorageKey": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "LocalOnlyStorageKey",
-            "rid": "ri.HyphaChannel.localOnlyStorageKey",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "nonDestructivePruned": {
+          "isPruned": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "NonDestructivePruned",
-            "rid": "ri.HyphaChannel.nonDestructivePruned",
+            "displayName": "IsPruned",
+            "rid": "ri.HyphaChannel.isPruned",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "pruneReason": {
+          "lastExtendedAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "PruneReason",
-            "rid": "ri.HyphaChannel.pruneReason",
+            "displayName": "LastExtendedAt",
+            "rid": "ri.HyphaChannel.lastExtendedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "prunedAt": {
+          "nodeId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PrunedAt",
-            "rid": "ri.HyphaChannel.prunedAt",
+            "displayName": "NodeId",
+            "rid": "ri.HyphaChannel.nodeId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "toNodeId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ToNodeId",
-            "rid": "ri.HyphaChannel.toNodeId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.HyphaChannel.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "probeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ProbeId",
+            "rid": "ri.HyphaChannel.probeId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.HyphaChannel.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "snapshotId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SnapshotId",
+            "rid": "ri.HyphaChannel.snapshotId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.HyphaChannel.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1582,7 +1741,7 @@
     "KabiCharterGate": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "KabiGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1591,19 +1750,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "flowSnapshot",
+          "apiName": "derivedReceipts",
           "cardinality": "ONE",
-          "displayName": "Flow Snapshot",
-          "foreignKeyPropertyApiName": "snapshotId",
-          "linkTypeRid": "ri.NutrientFlowSnapshot.flow-snapshot-to-charter-gates.KabiCharterGate",
-          "objectTypeApiName": "NutrientFlowSnapshot",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "gateReceipts",
-          "cardinality": "MANY",
-          "displayName": "Gate Receipt",
-          "linkTypeRid": "ri.KabiCharterGate.charter-gate-to-gate-receipts.KabiGateReceipt",
+          "displayName": "derivedReceipts",
+          "foreignKeyPropertyApiName": "receiptId",
+          "linkTypeRid": "ri.KabiGateReceipt.gate-receipt-from-gate.KabiCharterGate",
           "objectTypeApiName": "KabiGateReceipt",
           "status": "ACTIVE"
         }
@@ -1612,7 +1763,7 @@
         "aliases": [],
         "apiName": "KabiCharterGate",
         "datasources": [],
-        "description": "Fail-closed Kabi charter gate (KB1-KB7) enforcing no self-loops/positive capacity, non-destructive pruning, VCG compatibility, Edmonds-Karp parity, ADR-2608130100 Green-Cross, ADR-0093 Credential Cards, and port 8788 / zero-.sh/.mjs hygiene.",
+        "description": "A governance gate that validates whether a proposed operation conforms to the Kabi charter rules before execution.",
         "displayName": "Kabi Charter Gate",
         "icon": {
           "color": "#2D72D2",
@@ -1622,12 +1773,24 @@
         "pluralDisplayName": "",
         "primaryKey": "gateId",
         "properties": {
-          "adrReference": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AdrReference",
-            "rid": "ri.KabiCharterGate.adrReference",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KabiCharterGate.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.KabiCharterGate.createdAt",
             "status": {
               "type": "active"
             },
@@ -1670,42 +1833,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "executionPlane": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionPlane",
-            "rid": "ri.KabiCharterGate.executionPlane",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "failureReason": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FailureReason",
-            "rid": "ri.KabiCharterGate.failureReason",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "gateCode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GateCode",
-            "rid": "ri.KabiCharterGate.gateCode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "gateId": {
             "dataType": {
               "type": "string"
@@ -1718,12 +1845,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "gateTitle": {
+          "gateVerdict": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GateTitle",
-            "rid": "ri.KabiCharterGate.gateTitle",
+            "displayName": "GateVerdict",
+            "rid": "ri.KabiCharterGate.gateVerdict",
             "status": {
               "type": "active"
             },
@@ -1742,24 +1869,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "invariantSummary": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "InvariantSummary",
-            "rid": "ri.KabiCharterGate.invariantSummary",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KabiCharterGate.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "snapshotId": {
+          "receiptId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SnapshotId",
-            "rid": "ri.KabiCharterGate.snapshotId",
+            "displayName": "ReceiptId",
+            "rid": "ri.KabiCharterGate.receiptId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KabiCharterGate.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "statusLabel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StatusLabel",
+            "rid": "ri.KabiCharterGate.statusLabel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.KabiCharterGate.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1777,30 +1940,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "verdict": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Verdict",
-            "rid": "ri.KabiCharterGate.verdict",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.KabiCharterGate",
         "status": "ACTIVE",
-        "titleProperty": "gateCode"
+        "titleProperty": "gateId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "KabiGateReceipt": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "KabiGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1809,11 +1960,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "charterGate",
-          "cardinality": "ONE",
-          "displayName": "Charter Gate",
-          "foreignKeyPropertyApiName": "gateId",
-          "linkTypeRid": "ri.KabiCharterGate.charter-gate-to-gate-receipts.KabiGateReceipt",
+          "apiName": "sourceGates",
+          "cardinality": "MANY",
+          "displayName": "sourceGates",
+          "linkTypeRid": "ri.KabiGateReceipt.gate-receipt-from-gate.KabiCharterGate",
           "objectTypeApiName": "KabiCharterGate",
           "status": "ACTIVE"
         }
@@ -1822,7 +1972,7 @@
         "aliases": [],
         "apiName": "KabiGateReceipt",
         "datasources": [],
-        "description": "Verifiable admission and execution receipt for a Kabi charter gate under VALIDATE_ONLY -> VALIDATE_AND_EXECUTE.",
+        "description": "An immutable receipt recording the outcome of a charter gate evaluation, including governance status and execution authorization.",
         "displayName": "Kabi Gate Receipt",
         "icon": {
           "color": "#2D72D2",
@@ -1832,24 +1982,24 @@
         "pluralDisplayName": "",
         "primaryKey": "receiptId",
         "properties": {
-          "actor": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Actor",
-            "rid": "ri.KabiGateReceipt.actor",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KabiGateReceipt.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "dryRunDigest": {
+          "createdAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "DryRunDigest",
-            "rid": "ri.KabiGateReceipt.dryRunDigest",
+            "displayName": "CreatedAt",
+            "rid": "ri.KabiGateReceipt.createdAt",
             "status": {
               "type": "active"
             },
@@ -1880,48 +2030,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "executionPlane": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionPlane",
-            "rid": "ri.KabiGateReceipt.executionPlane",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "gateCode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GateCode",
-            "rid": "ri.KabiGateReceipt.gateCode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "gateId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GateId",
-            "rid": "ri.KabiGateReceipt.gateId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
             },
             "displayName": "GovernanceStatus",
             "rid": "ri.KabiGateReceipt.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "issuedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "IssuedAt",
+            "rid": "ri.KabiGateReceipt.issuedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "linkedGateId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "LinkedGateId",
+            "rid": "ri.KabiGateReceipt.linkedGateId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KabiGateReceipt.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1940,24 +2090,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "recordedAt": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "RecordedAt",
-            "rid": "ri.KabiGateReceipt.recordedAt",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KabiGateReceipt.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "targetId": {
+          "statusLabel": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TargetId",
-            "rid": "ri.KabiGateReceipt.targetId",
+            "displayName": "StatusLabel",
+            "rid": "ri.KabiGateReceipt.statusLabel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.KabiGateReceipt.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1975,30 +2137,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "verdict": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Verdict",
-            "rid": "ri.KabiGateReceipt.verdict",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.KabiGateReceipt",
         "status": "ACTIVE",
-        "titleProperty": "gateCode"
+        "titleProperty": "receiptId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "MyceliumNode": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "KabiGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2009,25 +2159,36 @@
         {
           "apiName": "outgoingHyphae",
           "cardinality": "MANY",
-          "displayName": "Outgoing Hypha",
-          "linkTypeRid": "ri.MyceliumNode.node-to-outgoing-hyphae.HyphaChannel",
+          "displayName": "outgoingHyphae",
+          "linkTypeRid": "ri.MyceliumNode.hypha-originates-from.HyphaChannel",
           "objectTypeApiName": "HyphaChannel",
           "status": "ACTIVE"
         },
         {
-          "apiName": "fusionProbes",
-          "cardinality": "MANY",
-          "displayName": "Fusion Probe",
-          "linkTypeRid": "ri.MyceliumNode.node-to-fusion-probes.FusionProbeRecord",
-          "objectTypeApiName": "FusionProbeRecord",
+          "apiName": "terminatingNode",
+          "cardinality": "ONE",
+          "displayName": "terminatingNode",
+          "foreignKeyPropertyApiName": "hyphaId",
+          "linkTypeRid": "ri.HyphaChannel.hypha-terminates-at.MyceliumNode",
+          "objectTypeApiName": "HyphaChannel",
           "status": "ACTIVE"
         },
         {
-          "apiName": "nutrientFlows",
-          "cardinality": "MANY",
-          "displayName": "Nutrient Flow",
-          "linkTypeRid": "ri.MyceliumNode.node-to-nutrient-flows.NutrientFlowSnapshot",
-          "objectTypeApiName": "NutrientFlowSnapshot",
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kabi-mycelium-network-to-repository-anchor.MyceliumNode",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kabi-mycelium-network-to-canonical-parent.MyceliumNode",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -2035,7 +2196,7 @@
         "aliases": [],
         "apiName": "MyceliumNode",
         "datasources": [],
-        "description": "Agent node participating in the Kabi mycelium network with tracked active in/out degrees and VCG identity.",
+        "description": "A node in the mycelial network that serves as an endpoint for hypha channels and a source or sink for nutrient flow.",
         "displayName": "Mycelium Node",
         "icon": {
           "color": "#2D72D2",
@@ -2045,12 +2206,12 @@
         "pluralDisplayName": "",
         "primaryKey": "nodeId",
         "properties": {
-          "activeStatus": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ActiveStatus",
-            "rid": "ri.MyceliumNode.activeStatus",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MyceliumNode.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2105,24 +2266,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "inDegree": {
+          "hyphaId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "InDegree",
-            "rid": "ri.MyceliumNode.inDegree",
+            "displayName": "HyphaId",
+            "rid": "ri.MyceliumNode.hyphaId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "nodeDid": {
+          "isActive": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "NodeDid",
-            "rid": "ri.MyceliumNode.nodeDid",
+            "displayName": "IsActive",
+            "rid": "ri.MyceliumNode.isActive",
             "status": {
               "type": "active"
             },
@@ -2141,12 +2302,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "outDegree": {
+          "nodeName": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "OutDegree",
-            "rid": "ri.MyceliumNode.outDegree",
+            "displayName": "NodeName",
+            "rid": "ri.MyceliumNode.nodeName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "nodeRole": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "NodeRole",
+            "rid": "ri.MyceliumNode.nodeRole",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MyceliumNode.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MyceliumNode.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2176,18 +2373,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "vcgGroup": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "VcgGroup",
-            "rid": "ri.MyceliumNode.vcgGroup",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.MyceliumNode",
@@ -2199,7 +2384,7 @@
     "NutrientFlowSnapshot": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "KabiGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2208,20 +2393,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceNode",
-          "cardinality": "ONE",
-          "displayName": "Source Node",
-          "foreignKeyPropertyApiName": "sourceNodeId",
-          "linkTypeRid": "ri.MyceliumNode.node-to-nutrient-flows.NutrientFlowSnapshot",
-          "objectTypeApiName": "MyceliumNode",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "charterGates",
+          "apiName": "flowHyphae",
           "cardinality": "MANY",
-          "displayName": "Charter Gate",
-          "linkTypeRid": "ri.NutrientFlowSnapshot.flow-snapshot-to-charter-gates.KabiCharterGate",
-          "objectTypeApiName": "KabiCharterGate",
+          "displayName": "flowHyphae",
+          "linkTypeRid": "ri.NutrientFlowSnapshot.nutrient-flow-uses-hypha.HyphaChannel",
+          "objectTypeApiName": "HyphaChannel",
           "status": "ACTIVE"
         }
       ],
@@ -2229,7 +2405,7 @@
         "aliases": [],
         "apiName": "NutrientFlowSnapshot",
         "datasources": [],
-        "description": "Deterministic Edmonds-Karp maximum nutrient flow computation snapshot from sourceNodeId to sinkNodeId over active HyphaChannels with src/domain/index.ts parity.",
+        "description": "A point-in-time snapshot of maximum nutrient flow computed via Edmonds-Karp across active hypha channels.",
         "displayName": "Nutrient Flow Snapshot",
         "icon": {
           "color": "#2D72D2",
@@ -2239,36 +2415,12 @@
         "pluralDisplayName": "",
         "primaryKey": "snapshotId",
         "properties": {
-          "activeHyphaCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "ActiveHyphaCount",
-            "rid": "ri.NutrientFlowSnapshot.activeHyphaCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "algorithm": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Algorithm",
-            "rid": "ri.NutrientFlowSnapshot.algorithm",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "augmentingPathsJson": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "AugmentingPathsJson",
-            "rid": "ri.NutrientFlowSnapshot.augmentingPathsJson",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.NutrientFlowSnapshot.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2287,12 +2439,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "domainParityVerified": {
+          "createdAt": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "DomainParityVerified",
-            "rid": "ri.NutrientFlowSnapshot.domainParityVerified",
+            "displayName": "CreatedAt",
+            "rid": "ri.NutrientFlowSnapshot.createdAt",
             "status": {
               "type": "active"
             },
@@ -2323,18 +2475,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "executionPlane": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionPlane",
-            "rid": "ri.NutrientFlowSnapshot.executionPlane",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -2347,12 +2487,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "maxFlow": {
+          "maxFlowValue": {
             "dataType": {
-              "type": "integer"
+              "type": "double"
             },
-            "displayName": "MaxFlow",
-            "rid": "ri.NutrientFlowSnapshot.maxFlow",
+            "displayName": "MaxFlowValue",
+            "rid": "ri.NutrientFlowSnapshot.maxFlowValue",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.NutrientFlowSnapshot.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.NutrientFlowSnapshot.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2395,6 +2559,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.NutrientFlowSnapshot.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "validationDigest": {
             "dataType": {
               "type": "string"
@@ -2413,54 +2589,176 @@
         "titleProperty": "snapshotId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kabiMyceliumNetworkGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "kabiMyceliumNetworkGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kabi-mycelium-network-to-repository-anchor.MyceliumNode",
+          "objectTypeApiName": "MyceliumNode",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kabiMyceliumNetworkDomainItems",
+          "cardinality": "MANY",
+          "displayName": "kabiMyceliumNetworkDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kabi-mycelium-network-to-canonical-parent.MyceliumNode",
+          "objectTypeApiName": "MyceliumNode",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
-    "apiName": "cloudItonamiKabi",
-    "description": "Palantir Foundry OSDK ontology for cloud-itonami/app-itonami-kabi (Kabi カビ): mycelium nodes, directed hypha channels with non-destructive pruning, VCG fusion probes, deterministic Edmonds-Karp nutrient flow snapshots, KB1-KB7 charter gates, and gate receipts under ADR-2608130100 and ADR-0093.",
+    "apiName": "cloudItonamiAppItonamiKabi",
+    "description": "A Palantir Foundry ontology modelling the mycelial network layer of the Kabi domain, where hypha channels connect nodes, fusion probes verify compatibility, nutrient flow is computed, and governance g",
     "displayName": "Kabi Mycelium Network Ontology",
-    "rid": "ri.ontology.main.ontology.cloud-itonami-kabi-v1"
+    "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kabi-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress flag; defaults to false (fail-closed, zero network egress).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode (VALIDATE_ONLY or VALIDATE_AND_EXECUTE).",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance status.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "Canonical SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

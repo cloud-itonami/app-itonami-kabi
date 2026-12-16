@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordFusionProbe {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    compatible: {
-      displayName: 'Compatible';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    createdAt: {
+      displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
+      type: 'timestamp';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -29,16 +35,28 @@ export namespace recordFusionProbe {
       nullable: false;
       type: 'string';
     };
+    fusionOutcome: {
+      displayName: 'FusionOutcome';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    outcome: {
-      displayName: 'Outcome';
+    isCompatible: {
+      displayName: 'IsCompatible';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     probedAt: {
@@ -53,23 +71,17 @@ export namespace recordFusionProbe {
       nullable: false;
       type: 'string';
     };
-    probeRkey: {
-      displayName: 'ProbeRkey';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    tipA: {
-      displayName: 'TipA';
+    updatedAt: {
+      displayName: 'UpdatedAt';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    tipB: {
-      displayName: 'TipB';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
+      nullable: true;
+      type: 'timestamp';
     };
     validationDigest: {
       displayName: 'ValidationDigest';
@@ -77,50 +89,52 @@ export namespace recordFusionProbe {
       nullable: false;
       type: 'string';
     };
-    vcgA: {
-      displayName: 'VcgA';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    vcgB: {
-      displayName: 'VcgB';
+    vcgGroup: {
+      displayName: 'VcgGroup';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
   };
 
+  /**
+   * Records a fusion compatibility test between two hypha tips, evaluating VCG match and storing the outcome.
+   */
   export interface Params {
-    readonly compatible: ActionParam.PrimitiveType<'boolean'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly fusionOutcome: ActionParam.PrimitiveType<'string'>;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly outcome: ActionParam.PrimitiveType<'string'>;
+    readonly isCompatible?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly probedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly probeId: ActionParam.PrimitiveType<'string'>;
 
-    readonly probeRkey: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly tipA: ActionParam.PrimitiveType<'string'>;
-
-    readonly tipB: ActionParam.PrimitiveType<'string'>;
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly vcgA: ActionParam.PrimitiveType<'string'>;
-
-    readonly vcgB: ActionParam.PrimitiveType<'string'>;
+    readonly vcgGroup: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
+    /**
+     * Records a fusion compatibility test between two hypha tips, evaluating VCG match and storing the outcome.
+     */
     applyAction<OP extends ApplyActionOptions>(
       args: recordFusionProbe.Params,
       options?: OP,
@@ -134,25 +148,31 @@ export namespace recordFusionProbe {
 }
 
 /**
+ * Records a fusion compatibility test between two hypha tips, evaluating VCG match and storing the outcome.
  *
- * @param {ActionParam.PrimitiveType<"boolean">} compatible
+ * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
+ * can change the behavior of the applied action. If prefills are configured, null prevents them
+ * from being applied. If a parameter modifies an object's property, null will clear the data from
+ * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"string">} fusionOutcome
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} outcome
+ * @param {ActionParam.PrimitiveType<"boolean">} [isCompatible]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"timestamp">} probedAt
  * @param {ActionParam.PrimitiveType<"string">} probeId
- * @param {ActionParam.PrimitiveType<"string">} probeRkey
- * @param {ActionParam.PrimitiveType<"string">} tipA
- * @param {ActionParam.PrimitiveType<"string">} tipB
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} vcgA
- * @param {ActionParam.PrimitiveType<"string">} vcgB
+ * @param {ActionParam.PrimitiveType<"string">} vcgGroup
  */
 export interface recordFusionProbe extends ActionDefinition<recordFusionProbe.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordFusionProbe';
-    description: '';
+    description: 'Records a fusion compatibility test between two hypha tips, evaluating VCG match and storing the outcome.';
     displayName: 'Record Fusion Probe';
     modifiedEntities: {
       FusionProbeRecord: {

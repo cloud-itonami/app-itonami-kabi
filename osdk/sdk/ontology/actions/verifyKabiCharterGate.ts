@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace verifyKabiCharterGate {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    adrReference: {
-      displayName: 'AdrReference';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    createdAt: {
+      displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'timestamp';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -35,32 +41,14 @@ export namespace verifyKabiCharterGate {
       nullable: false;
       type: 'string';
     };
-    executionPlane: {
-      displayName: 'ExecutionPlane';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    failureReason: {
-      displayName: 'FailureReason';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    gateCode: {
-      displayName: 'GateCode';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     gateId: {
       displayName: 'GateId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    gateTitle: {
-      displayName: 'GateTitle';
+    gateVerdict: {
+      displayName: 'GateVerdict';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -71,17 +59,35 @@ export namespace verifyKabiCharterGate {
       nullable: false;
       type: 'string';
     };
-    invariantSummary: {
-      displayName: 'InvariantSummary';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    receiptId: {
+      displayName: 'ReceiptId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    statusLabel: {
+      displayName: 'StatusLabel';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    snapshotId: {
-      displayName: 'SnapshotId';
+    updatedAt: {
+      displayName: 'UpdatedAt';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
+      nullable: true;
+      type: 'timestamp';
     };
     validationDigest: {
       displayName: 'ValidationDigest';
@@ -89,16 +95,15 @@ export namespace verifyKabiCharterGate {
       nullable: false;
       type: 'string';
     };
-    verdict: {
-      displayName: 'Verdict';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
   };
 
+  /**
+   * Evaluates a proposed operation against the Kabi charter rules and records the gate verdict and execution mode.
+   */
   export interface Params {
-    readonly adrReference: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -106,29 +111,30 @@ export namespace verifyKabiCharterGate {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly executionPlane: ActionParam.PrimitiveType<'string'>;
-
-    readonly failureReason: ActionParam.PrimitiveType<'string'>;
-
-    readonly gateCode: ActionParam.PrimitiveType<'string'>;
-
     readonly gateId: ActionParam.PrimitiveType<'string'>;
 
-    readonly gateTitle: ActionParam.PrimitiveType<'string'>;
+    readonly gateVerdict: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly invariantSummary: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly snapshotId: ActionParam.PrimitiveType<'string'>;
+    readonly receiptId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly statusLabel: ActionParam.PrimitiveType<'string'>;
+
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly verdict: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
+    /**
+     * Evaluates a proposed operation against the Kabi charter rules and records the gate verdict and execution mode.
+     */
     applyAction<OP extends ApplyActionOptions>(
       args: verifyKabiCharterGate.Params,
       options?: OP,
@@ -142,26 +148,31 @@ export namespace verifyKabiCharterGate {
 }
 
 /**
+ * Evaluates a proposed operation against the Kabi charter rules and records the gate verdict and execution mode.
  *
- * @param {ActionParam.PrimitiveType<"string">} adrReference
+ * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
+ * can change the behavior of the applied action. If prefills are configured, null prevents them
+ * from being applied. If a parameter modifies an object's property, null will clear the data from
+ * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"timestamp">} evaluatedAt
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} executionPlane
- * @param {ActionParam.PrimitiveType<"string">} failureReason
- * @param {ActionParam.PrimitiveType<"string">} gateCode
  * @param {ActionParam.PrimitiveType<"string">} gateId
- * @param {ActionParam.PrimitiveType<"string">} gateTitle
+ * @param {ActionParam.PrimitiveType<"string">} gateVerdict
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} invariantSummary
- * @param {ActionParam.PrimitiveType<"string">} snapshotId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [receiptId]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} statusLabel
+ * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} verdict
  */
 export interface verifyKabiCharterGate extends ActionDefinition<verifyKabiCharterGate.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'verifyKabiCharterGate';
-    description: '';
+    description: 'Evaluates a proposed operation against the Kabi charter rules and records the gate verdict and execution mode.';
     displayName: 'Verify Kabi Charter Gate';
     modifiedEntities: {
       KabiCharterGate: {
