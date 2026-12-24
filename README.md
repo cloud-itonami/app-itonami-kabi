@@ -2,6 +2,8 @@
 
 カビ — 菌糸のネットワーク層です。agent 同士を結ぶ菌糸（hypha）を伸ばし・刈り込み、菌糸融合の相性（VCG）を確かめ、活きている菌糸の容量から最大の養分の流れを計算します。
 
+> **注意:** 抽象モデル用です。食用・採取・同定・衛生や健康の判断には使用できません。
+
 Tauri **3.0.0-alpha.6** の独立 app（`tauri-runtime-wry`、OS の WebView）と、同じファイルの static Web ビルドです。記録はすべてこの端末の中（localStorage、key `itonami.kabi.v1`）に保存し、外部へは通信しません。外部操作の宣言もありません（`dist/descriptor.json` の `operations: []`）。保存に失敗したときは画面に表示します。
 
 ## できること

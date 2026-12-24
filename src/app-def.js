@@ -5,6 +5,7 @@ import { extendHypha, pruneHypha, fusionProbe, getNetwork, getNutrientFlow } fro
 export const app = {
   title: "Kabi",
   description: "カビ — 菌糸のネットワーク層です。agent 同士を結ぶ菌糸（hypha）を伸ばし・刈り込み、菌糸融合の相性（VCG）を確かめ、活きている菌糸の容量から最大の養分の流れを計算します。",
+  disclaimer: "抽象モデル用です。食用・採取・同定・衛生や健康の判断には使用できません。",
   did: "did:web:kabi.itonami.cloud",
   storageKey: "itonami.kabi.v1",
   collections: [
